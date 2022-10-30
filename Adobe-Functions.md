@@ -1,21 +1,13 @@
-A list of function definitions, complete with examples
+A list of Adobe function definitions, complete with examples
 
 ***
 
 ### Table of Contents:
 
-* NLE functions
-  * Adobe
-    * [After Effects](#After-Effects)
-    * [Premiere](#Premiere)
-    * [Photoshop](#Photoshop)
-  * Davinci
-    * [Resolve](#Resolve)
-* [General](#General)
-* [Startup](#Startup)
-* [switchTo](#switchTo)
-* [Windows](#Windows)
-
+* Adobe
+  * [After Effects](#After-Effects)
+  * [Premiere](#Premiere)
+  * [Photoshop](#Photoshop)
 ***
 
 # After Effects
@@ -46,17 +38,6 @@ This parameter is for when you need the mouse to move extra coords over on the `
 ## `aePreset()`
 
 
-
-# General
-
 # Photoshop
 
 # Premiere
-
-# Resolve
-
-# Startup
-
-# switchTo
-
-# Windows
