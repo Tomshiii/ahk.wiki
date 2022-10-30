@@ -1,0 +1,1 @@
+A list of Davinci Resolve Functions complete with definitions
