@@ -2,6 +2,9 @@
 
 # Table of Contents
 
+**Keyboard Shortcut Adjustments**
+* [KSA]()
+
 **Functions**
 
 * [Adobe](https://github.com/Tomshiii/ahk/wiki/Adobe-Functions)
@@ -11,9 +14,21 @@
 * [Windows](https://github.com/Tomshiii/ahk/wiki/Windows-Functions)
 
 **Hotkeys**
-* [My Scripts.ahk](https://github.com/Tomshiii/ahk/wiki/Hotkeys#my-scriptsahk)
-* [QMK.ahk](https://github.com/Tomshiii/ahk/wiki/Hotkeys#my-scriptsahk)
+* [My Scripts.ahk](https://github.com/Tomshiii/ahk/wiki/My-Scripts.ahk)
+* [QMK.ahk](https://github.com/Tomshiii/ahk/wiki/QMK.ahk)
+
+**Timer Scripts**
+* [adobe fullscreen check.ahk]()
+* [Alt_menu_acceleration_DISABLER.ahk]()
+* [autodismiss error.ahk]()
+* [autosave.ahk]()
+* [gameCheck.ahk]()
+* [Multi-Instance Close]()
 
 **Other Scripts**
-
+* [Hotkey Replacer.ahk]()
+* [checklist.ahk]()
+* [right click premiere.ahk]()
+* [Streamdeck AHK]()
+* [PC Startup]()
 
