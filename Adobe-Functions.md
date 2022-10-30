@@ -3,11 +3,9 @@ A list of Adobe function definitions, complete with examples
 ***
 
 ### Table of Contents:
-
-* Adobe
-  * [After Effects](#After-Effects)
-  * [Premiere](#Premiere)
-  * [Photoshop](#Photoshop)
+* [After Effects](#After-Effects)
+* [Premiere](#Premiere)
+* [Photoshop](#Photoshop)
 ***
 
 # After Effects
