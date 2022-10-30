@@ -4,7 +4,7 @@ A list of function definitions, complete with examples
 
 ### Table of Contents:
 
-* [After Effects](#After Effects)
+* [After Effects](#After-Effects)
 * [General](#General)
 * [Photoshop](#Photoshop)
 * [Premiere](#Premiere)
