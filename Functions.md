@@ -28,14 +28,17 @@ aevaluehold( [button, property, optional] )
 ```
 #### button
 > Type: String - Hotkey
+
 The hotkey within after effects that's used to open up the property you wish to adjust
 
 #### property
 > Type: String - Image Name
+
 The filename of the property itself - ie. `scale` NOT `scale.png` or `scale2`. Will require screenshots of said property in the appropriate ImageSearch folder.
 
 #### optional
 > Type: Integer
+
 This parameter is for when you need the mouse to move extra coords over on the `x axis` to avoid the first "blue" text for some properties
 
 ***
