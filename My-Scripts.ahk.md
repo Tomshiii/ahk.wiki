@@ -28,15 +28,15 @@ On this page, I will be referring to macros by their `;Hotkey;` tag and not thei
 * [Other](#Other)
     * [Mouse Scripts](#Mouse-Scripts)
     * #HotIf
-        * [`WinActive(windows explorer)`]
-        * [`WinActive(VSCode)`]
-        * [`WinActive(firefox)`]
-        * [`WinActive(Discord)`]
-        * [`WinActive(Photoshop)`]
-        * [`WinActive(After Effects)`]
-        * [`WinActive(Premiere Pro)`]
-            * [Mouse Scripts]
-* [Other - NOT an editor](#)
+        * [`WinActive(windows explorer)`](#hotif-winactivewindows-explorer)
+        * [`WinActive(VSCode)`](#hotif-winactivevscode)
+        * [`WinActive(firefox)`](#hotif-winactivefirefox)
+        * [`WinActive(Discord)`](#hotif-winactivediscord)
+        * [`WinActive(Photoshop)`](#hotif-winactivephotoshop)
+        * [`WinActive(After Effects)`](#hotif-winactiveafter-effects)
+        * [`WinActive(Premiere Pro)`](#hotif-winactivepremiere-pro)
+            * [Mouse Scripts](#mouse-scripts)
+* [Other - NOT an editor](https://github.com/Tomshiii/ahk/wiki/My-Scripts.ahk#other---not-an-editor)
 ***
 
 # Windows Macros
