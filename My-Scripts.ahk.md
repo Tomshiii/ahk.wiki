@@ -26,7 +26,6 @@ On this page, I will be referring to macros by their `;Hotkey;` tag and not thei
 * [Windows Macros](#Windows-Macros)
 * [Launch Programs](#Launch-Programs)
 * [Other](#Other)
-    * [Mouse Scripts](#Mouse-Scripts)
     * #HotIf
         * [`WinActive(windows explorer)`](#hotif-winactivewindows-explorer)
         * [`WinActive(VSCode)`](#hotif-winactivevscode)
