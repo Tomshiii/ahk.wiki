@@ -1,0 +1,1 @@
+A list of all `GUI.ahk` functions, complete with definitions.
