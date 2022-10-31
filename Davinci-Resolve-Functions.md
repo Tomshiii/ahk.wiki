@@ -3,7 +3,7 @@ These functions may seem either less polished, less logical, or not as optimal a
 
 If you do find the time to improve any of these functions, feel free to try and Pull Request them back to the original repo for others to take advantage of!
 
-## Rscale()
+## `Rscale()`
 This function allows you to quickly set the scale of a video
 ```
 Rscale( [value, property, plus] )
@@ -22,7 +22,7 @@ Type: Integer
 > But in all 3 instances I used this in, in `Resolve_Example.ahk` I had this value at `60` so unsure if this variable is useful
 ***
 
-## rfElse()
+## `rfElse()`
 This function is a relic from the early days of me creating examples for Resolve and is described as - A function that gets nested in the resolve valuehold script.
 ```
 rfElse( [data] )
@@ -32,7 +32,7 @@ Type: Integer
 > This parameter is described as being - what the script is typing in the text box to reset its value
 ***
 
-## rvalhold()
+## `rvalhold()`
 This function will warp to the desired value of the current track (`scale`, `x/y`, `rotation`, etc), then click and hold it so the user can drag to increase/decrease the value. Tapping the button you assign this function will reset the desired value.
 ```
 rvalhold( [property, plus, rfelseval] )
@@ -51,7 +51,7 @@ Type: Integer
 > This parameter is the value you wish to pass into `rfesle()`
 ***
 
-## REffect()
+## `REffect()`
 This function will apply an effect to the clip you're hovering over.
 ```
 REffect( [folder, effect] )
@@ -75,7 +75,7 @@ This function will, in order;
 5. Search for your effect of choice, then drag back to the click you were hovering over originally
 ***
 
-## rflip()
+## `rflip()`
 This function will search for and press the horizontal/vertical flip button within Resolve
 ```
 rflip( [button] )
@@ -85,7 +85,7 @@ Type: String - Filename
 > The filename of the direction itself (horizontal/veritcal) - ie. `horizontal` NOT `horizontal.png` or `horizontal2`. Will require screenshots of said property in the appropriate ImageSearch folder.
 ***
 
-## rgain()
+## `rgain()`
 This function allows you to adjust the gain of the selected clip within Resolve similar to my gain macros in premiere. You can't pull this off quite as fast as you can in premiere, but it's still pretty useful.
 ```
 rgain( [value] )
