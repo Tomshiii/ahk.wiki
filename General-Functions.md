@@ -9,7 +9,7 @@ Then goes on to define a browser group, and an editor group.
 
 ## class coordinates {
 
-## coord
+## `coord`
 This class contains 3 different coordinate mode definitions to make setting coordmodes a bit easier during coding.
 
 ```
@@ -22,7 +22,7 @@ coord.c() ; sets coordmode("caret", "window")
 ## class tooltips {
 This class contains two tooltip functions that help with tooltip creation and management.
 
-## tool.Cust()
+## `tool.Cust()`
 This function allows the creation of a tooltip with any message, for a custom duration. This tooltip will then follow the cursor and only redraw itself if the user has moved the cursor.
 ```
 tool.c( [message, {timeout, find, x, y, WhichToolTip}] )
@@ -69,7 +69,7 @@ Example #2
 tool.Cust("hello",,, MouseGetPos(&x, &y) x + 15, y) ; Produces a tooltip that says "hello" next to the cursor when called and will stay there for 1 second
 ```
 
-## tool.Wait()
+## `tool.Wait()`
 This function will check to see if any tooltips are active and will wait for them to disappear before continuing.
 ```
 tool.Wait( [{timeout}] )
@@ -81,7 +81,7 @@ Type: Integer
 
 ## class inputs {
 
-## block
+## `block`
 This class contains 2 different block input mode definitions to make setting blockinputs a bit easier during coding.
 ```
 block.On() ; Blocks all user inputs
@@ -89,7 +89,7 @@ block.Off() ; Enables all user inputs
 ```
 ***
 
-## mousedragNotPrem
+## `mousedragNotPrem`
 This function  allows the user to press a button (best set to a mouse button, eg. `Xbutton1/2`), this script then changes to the desired tool and clicks so the user can drag. Then once the user releases, the function will swap back to a desired tool.
 ```
 mousedragNotPrem( [tool, toolorig] )
@@ -103,7 +103,7 @@ Type: String/Variable - Hotkey
 > This parameter is the button you want the script to press to bring you back to your tool of choice. (consider using values in KSA)
 ***
 
-## errorLog()
+## `errorLog()`
 This function logs errors when a script enters a predetermined block of code that would indicate something went wrong.
 
 Errors are logged in `.txt` files in `..\Error Logs` by default. They are separated by day.
@@ -131,7 +131,7 @@ Type: Integer
 > This parameter is the line number where the error is occuring. Simply pass `A_LineNumber`
 ***
 
-## getHotkeys()
+## `getHotkeys()`
 This function is designed to return the names of the first & second hotkeys pressed when two are required to activate a macro.
 
 If the hotkey used with this function is only 2 characters long, it will assign each of those to &first & &second respectively. If one of those characters is a special key (ie. ! or ^) it will return the virtual key so `KeyWait` will still work as expected.
@@ -164,7 +164,7 @@ RAlt & p::
 ```
 ***
 
-## floorDecimal()
+## `floorDecimal()`
 `Floor()` is a built in math function of ahk to round down to the nearest integer, but when you want a decimal place to round down, you don't really have that many options. This function will allow us to round down after a certain amount of decimal places.
 
 Original code [found here](https://www.autohotkey.com/board/topic/50826-solved-round-down-a-number-with-2-digits/).
@@ -180,7 +180,7 @@ Type: Integer
 > This parameter is the amount of decimal places you wish the function to evaluate to.
 ***
 
-## reload_Reset()
+## `reload_Reset()`
 A function that will loop through and either `reload` or `hard reset` all active AutoHotkey scripts.
 ```
 reload_Reset( [which] )
@@ -192,7 +192,7 @@ Type: String
 This function will ignore `checklist.ahk`.
 ***
 
-## detect()
+## `detect()`
 A function to cut repeat code and set `DetectHiddenWindows` & `SetTitleMatchMode`.
 ```
 detect( [{windows, title}])
@@ -205,15 +205,15 @@ Type: Boolean
 > This parameter determines what `SetTitleMatchMode` you wish to set. It defaults to `2` and can be omitted.
 ***
 
-## pauseautosave()
+## `pauseautosave()`
 This function toggles a pause on the `autosave.ahk` script.
 ***
 
-## pausewindowmax()
+## `pausewindowmax()`
 This function toggles a pause on the `premiere_fullscreen_check.ahk` script.
 ***
 
-## ScriptSuspend()
+## `ScriptSuspend()`
 This function will suspend/unsuspend other scripts.
 
 Original code for this function [found here](https://stackoverflow.com/questions/14492650/check-if-script-is-suspended-in-autohotkey).
@@ -229,7 +229,7 @@ Type: Boolean
 > A true/false value determining whether to suspend or unsuspend the requested script.
 ***
 
-## refreshWin()
+## `refreshWin()`
 A function to close a window, then reopen it in an attempt to refresh its information (for example, a txt file).
 ```
 refreshWin( [window, runTarget] )
