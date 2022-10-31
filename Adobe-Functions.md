@@ -23,7 +23,7 @@ Type: String/variable - Hotkey
 > The hotkey within after effects that's used to open up the property you wish to adjust.
 
 #### property
-Type: String - Image Name
+Type: String - Filename
 
 > The filename of the property itself - ie. `scale` NOT `scale.png` or `scale2`. Will require screenshots of said property in the appropriate ImageSearch folder.
 
