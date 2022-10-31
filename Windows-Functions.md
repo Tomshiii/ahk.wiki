@@ -224,8 +224,8 @@ This function will search for and automatically click on either unread servers o
 discUnread( [which] )
 ```
 #### which
-Type: String - Filename
-> If you feed in `"servers"` it will search for the first unread server and click it. If you feed in `"channels"` it will search for the first unread channel and click on it. Will require screenshots of said property in the appropriate ImageSearch folder.
+Type: Integer
+> If you feed in nothing it will search for the first unread server and click it. If you feed in `2` it will search for the first unread channel and click on it. Will require screenshots of said property in the appropriate ImageSearch folder.
 ***
 
 ## `vscode()`
