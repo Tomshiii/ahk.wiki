@@ -30,7 +30,7 @@ A list of `switchTo` scripts based off this premise includes;
 
 # Other scripts in this file include
 
-## closeOtherWindow()
+## `closeOtherWindow()`
 This function when called will close all windows of the desired program EXCEPT the active one. Helpful when you accidentally have way too many windows open.
 ```
 closeOtherWindow( [program] )
