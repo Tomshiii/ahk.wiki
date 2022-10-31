@@ -3,7 +3,7 @@ A list of `Windows.ahk` Functions complete with definitions.
 These functions are used in various places across my scripts and are focused around getting information from things relating to windows, or just performing repetitive tasks.
 ***
 
-## youMouse()
+## `youMouse()`
 This function is used to skip `forward/backwards` in youtube.
 
 The purpose of this script was to manipulate a youtube video, not only just with a mouse, but also even if youtube is the current active window.
@@ -19,7 +19,7 @@ Type: String/Variable - Hotkey
 > The hotkey for 5s skip in your direction of choice (`Left/Right`)
 ***
 
-## monitorWarp()
+## `monitorWarp()`
 Warp anywhere on your desktop
 ```
 monitorWarp( [x, y] )
@@ -33,7 +33,7 @@ Type: Integer
 > The y value
 ***
 
-## moveWin()
+## `moveWin()`
 A function that will check to see if you're holding the left mouse button, then move any window around however you like.
 
 If the activation hotkey is `Rbutton`, this function will minimise the current window.
@@ -45,7 +45,7 @@ Type: String/Variable - Hotkey
 > This parameter is what key(s) you want the function to press to move a window around (etc. #Left/#Right)
 ***
 
-## moveTab()
+## `moveTab()`
 This function allows you to move tabs within certain monitors in windows. I currently have this function set up to cycle between monitors 2 & 4.
 
 By pressing `RButton` and then either `Xbutton1/2` will move the tab either way. This function will check for 2s if you have released the RButton, if you have, it will drop the tab and finish, if you haven't it will be up to the user to press the LButton when you're done moving the tab. This function has hardcoded checks for `XButton1` & `XButton2` and is activated by having the activation hotkey as just one of those two, but then right clicking on a tab and pressing one of those two.
@@ -67,7 +67,7 @@ The way my monitors are layed out in windows;
 If you use a different monitor layout, this function may require heavy adjustment to work correctly.
 ***
 
-## getMouseMonitor()
+## `getMouseMonitor()`
 This function will grab the monitor that the mouse is currently within and return it as well as coordinate information in the form of a function object.
 
 ### Return Value
@@ -85,7 +85,7 @@ MsgBox(monitor.bottom) ;returns 1440
 ```
 ***
 
-## getTitle()
+## `getTitle()`
 This function gets and returns the title for the current active window. This function will ignore AutoHotkey GUIs.
 ```
 getTitle( [&title] )
@@ -95,7 +95,7 @@ Type: VarRef
 > Produces a variable `title` that gets populated with the active window.
 ***
 
-## isFullscreen()
+## `isFullscreen()`
 This function is designed to check what state the active window is in.
 ```
 isFullscreen( [&title, &full {window}] )
@@ -113,13 +113,13 @@ Type: String/Variable - WinTitle
 > Pass a window title into this variable if you wish to provide the function with the window instead of relying it to try and find it based off the active window. This paramater can be omitted.
 ***
 
-## moveXorY()
+## `moveXorY()`
 A quick and dirty way to limit the axis your mouse can move.
 
 This function has specific code for `XButton1/2` and must be activated with 2 hotkeys.
 ***
 
-## jumpChar()
+## `jumpChar()`
 This function is to allow the user to simply jump 10 characters in either direction. Useful when `^Left/^Right` isn't getting you to where you want the cursor to be.
 ```
 jumpChar( [{amount}] )
@@ -129,7 +129,7 @@ Type: Integer
 > This parameter is the amount of characters you want this function to jump, by default it is set to 10 and isn't required if you do not wish to override this value.
 ***
 
-## titleBarDarkMode()
+## `titleBarDarkMode()`
 This function will convert a windows title bar to a dark theme if possible.
 
 Original code found [here](https://www.autohotkey.com/boards/viewtopic.php?f=13&t=94661).
@@ -145,7 +145,7 @@ Type: Boolean
 > This parameter is a toggle that allows you to call the inverse of this function and return the title bar to light mode. This parameter can be omitted for dark mode, otherwise pass false for light mode.
 ***
 
-## buttonDarkMode()
+## `buttonDarkMode()`
 This function will convert GUI buttons to a dark theme.
 
 Original code found [here](https://www.autohotkey.com/boards/viewtopic.php?f=13&t=94661).
@@ -161,11 +161,11 @@ Type: String
 > This parameter is a toggle that allows you to call the inverse of this function and return the button to light mode. This parameter can be omitted for dark mode, otherwise pass "Light".
 ***
 
-## fastWheel()
+## `fastWheel()`
 This function facilitates accelerated scrolling. If the window under the cursor isn't the active window when this function is called, it will activate it.
 ***
 
-## getPremName()
+## `getPremName()`
 This function will grab the title of Premiere if it exists and check to see if a save is necessary.
 ```
 getPremName( [&premCheck, &titleCheck, &saveCheck] )
@@ -183,7 +183,7 @@ Type: VarRef
 > This parameter is checking for a * in the title to say a save is necessary, we want to pass this value back to the script. If a save is necessary, it will contain a number, otherwise it will contain `0`.
 ***
 
-## getAEName()
+## `getAEName()`
 This function will grab the title of After Effects if it exists and check to see if a save is necessary
 ```
 getAEName( [&aeCheck, &aeSaveCheck] )
@@ -196,7 +196,7 @@ Type: VarRef
 > This parameter is checking for a * in the title to say a save is necessary, we want to pass this value back to the script. If a save is necessary, it will contain a number, otherwise it will contain `0`.
 ***
 
-## getID()
+## `getID()`
 A function to grab the ID of the active window.
 ```
 getID( [&id] )
@@ -206,7 +206,7 @@ Type: VarRef
 > This parameter is the processname of the active window, we want to pass this value back to the script.
 ***
 
-## disc()
+## `disc()`
 This function uses an imagesearch to look for buttons within the right click context menu to perform various tasks.
 
 This function has code so that, if the `button` variable, is `DiscReply.png`, will find and disable the `@ping`
@@ -218,7 +218,7 @@ Type: String - Filename
 > This parameter is the full filename of the button of choice. ie. `DiscEdit.png` or `DiscReply.png`. Will require screenshots of said property in the appropriate ImageSearch folder.
 ***
 
-## discUnread()
+## `discUnread()`
 This function will search for and automatically click on either unread servers or unread channels depending on which image you feed into the function.
 ```
 discUnread( [which] )
@@ -228,7 +228,7 @@ Type: String - Filename
 > If you feed in `"servers"` it will search for the first unread server and click it. If you feed in `"channels"` it will search for the first unread channel and click on it. Will require screenshots of said property in the appropriate ImageSearch folder.
 ***
 
-## vscode()
+## `vscode()`
 A function to quickly naviate between files in VSCode.
 
 As this function is designed for my repo, it has code so that, if the second activation key is the `function hotkey` (as defined in KSA), it will do extra things to expand that folder.
@@ -241,4 +241,3 @@ vscode( [script] )
 Type: Integer
 > This parameter is the amount of down inputs the script needs to input to get to the required script. Will default to 0.
 ***
-
