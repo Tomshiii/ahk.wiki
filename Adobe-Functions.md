@@ -77,11 +77,11 @@ Type: String - Image name
 > This parameter is the filename of the property itself & the file extenstion - ie. `scale.png` NOT `scale`. Will require screenshots of said property in the appropriate ImageSearch folder.
 ***
 
-## psSave()
+## `psSave()`
 This function is to speed through the twitch emote saving process within photoshop - adjusting the image size and saving all 3 sizes.
 ***
 
-## psType()
+## `psType()`
 This function is to quickly select a different file extension during the file saving process. When you try and save a copy of something in photoshop, it defaults to psd, this is a function to instantly pick the actual filetype you want.
 ```
 psType( [filetype] )
@@ -92,7 +92,7 @@ Type: String - Filename
 
 # Premiere
 
-## preset()
+## `preset()`
 This function will drag and drop any previously saved preset onto the clip you're hovering over. Your saved preset MUST be in a folder for this function to work.
 ```
 preset( [item] )
@@ -102,15 +102,15 @@ Type: String
 > This parameter is the name of the preset you wish to drag onto your desired clip. Try to use names that will result in only one item appearing in the list after doing a search in the effects panel.
 ***
 
-## fxSearch()
+## `fxSearch()`
 This function is to highlight the `effects` window and highlight the search box to allow manual typing.
 ***
 
-## zoom()
+## `zoom()`
 This function on first run will ask you to select a clip with the exact zoom you wish to use for the current session. Any subsequent activations of the script will simply zoom the current clip to that zoom amount (and `x/y` position). You can reset this zoom by refreshing the script. There are also hard coded values within this script that look for the names of clients within the title of the current project.
 ***
 
-## valuehold()
+## `valuehold()`
 This function will warp to the desired value of the current track (`scale`, `x/y`, `rotation`, etc), then click and hold it so the user can drag to increase/decrease the value. Tapping the button you assign this function will reset the desired value.
 ```
 valuehold( [filepath, {optional}] )
@@ -124,7 +124,7 @@ Type: Integer
 > This value is used to add extra `x axis` movement to avoid the first "blue" text for some properties. This parameter can be omitted.
 ***
 
-## audioDrag()
+## `audioDrag()`
 This function pulls an audio file out of a separate bin (called `sfx`) from the project window and back to the cursor.
 
 If `sfxName` is "bleep" there is extra code that allows you to manually cut the length you want it to be, then move it to your track of choice.
@@ -138,7 +138,7 @@ Type: String
 If `sfxName` is "bleep", after the function has pulled it to the timeline, pressing `1-9` will decide which track the function will move the clip to. This function requires images in the appropriate ImageSearch folder
 ***
 
-## wheelEditPoint()
+## `wheelEditPoint()`
 This function allows you to move back and forth between edit points from anywhere in premiere
 ```
 wheelEditPoint( [direction] )
@@ -148,15 +148,15 @@ Type: String/Variable - Hotkey
 > This parameter is hotkey within premiere for the direction you want it to go in relation to "edit points"
 ***
 
-## movepreview()
+## `movepreview()`
 This function is to adjust the framing of a video within the preview window in premiere pro. Let go of this hotkey to confirm, simply tap this hotkey to reset values. This function mimics what happens either when you double click the preview window, or when you click the "motion" button in a video's "effect control" window
 ***
 
-## reset()
+## `reset()`
 This function moves the cursor to the reset button to reset the "motion" effects
 ***
 
-## gain()
+## `gain()`
 This function is to increase/decrease gain for the current clip. This function will check to ensure the timeline is in focus and a clip is selected.
 ```
 gain( [amount] )
@@ -166,7 +166,7 @@ Type: Integer/Float
 > This parameter is the value you want the gain to adjust (eg. -2, 6, etc)
 ***
 
-## mouseDrag()
+## `mouseDrag()`
 Press a button(ideally a mouse button), this function then changes to the "hand tool" and clicks so you can drag and easily move along the timeline, then it will swap back to the tool of your choice (selection tool for example).
 
 This function will (on first use) check the coordinates of the timeline and store them, then on subsequent uses ensures the mouse position is within the bounds of the timeline before firing - this is useful to ensure you don't end up accidentally dragging around UI elements of Premiere.
