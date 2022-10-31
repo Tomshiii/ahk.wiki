@@ -10,6 +10,7 @@
 * [Adobe](https://github.com/Tomshiii/ahk/wiki/Adobe-Functions)
 * [Davinci](https://github.com/Tomshiii/ahk/wiki/Davinci-Resolve-Functions)
 * [General](https://github.com/Tomshiii/ahk/wiki/General-Functions)
+* [GUI](https://github.com/Tomshiii/ahk/wiki/GUI)
 * [Startup](https://github.com/Tomshiii/ahk/wiki/Startup-Functions)
 * [switchTo](https://github.com/Tomshiii/ahk/wiki/switchTo-Functions)
 * [Windows](https://github.com/Tomshiii/ahk/wiki/Windows-Functions)
