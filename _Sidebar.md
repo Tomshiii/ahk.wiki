@@ -3,7 +3,7 @@
 # Table of Contents
 
 **Keyboard Shortcut Adjustments**
-* [KSA]()
+* [KSA](https://github.com/Tomshiii/ahk/wiki/Keyboard-Shortcut-Adjustments)
 
 **Functions**
 
