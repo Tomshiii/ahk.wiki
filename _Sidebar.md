@@ -30,7 +30,5 @@
 **Other Scripts**
 * [Hotkey Replacer.ahk](https://github.com/Tomshiii/ahk/wiki/Hotkey-Replacer.ahk)
 * [checklist.ahk](https://github.com/Tomshiii/ahk/wiki/checklist.ahk)
-* [right click premiere.ahk]()
+* [right click premiere.ahk](https://github.com/Tomshiii/ahk/wiki/right-click-premiere.ahk)
 * [Streamdeck AHK]()
-* [PC Startup]()
-
