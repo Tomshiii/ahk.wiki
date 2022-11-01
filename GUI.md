@@ -11,7 +11,7 @@ This GUI allows the user to adjust almost all user adjustable settings all withi
 
 ![image](https://user-images.githubusercontent.com/53557479/199130583-5d2ce688-ee2b-460e-a3b4-e887ace4dca6.png)
 
-**settingsGUI() as of v2.6.1pre2*
+> **settingsGUI() as of v2.6.1pre2*
 
 ## class gameCheckGUI {
 
@@ -19,7 +19,7 @@ Within `settingsGUI()` is the ability to call another GUI, `gameCheckGUI` which 
 
 ![image](https://user-images.githubusercontent.com/53557479/199131020-e705d0b8-0629-4391-8b1d-3540c4598b8f.png)
 
-**gameCheckGUI() as of v2.6.1*
+> **gameCheckGUI() as of v2.6.1*
 ***
 
 ## `musicGUI()`
@@ -27,7 +27,7 @@ This GUI offers the user a selection of audio programs at their fingertips. This
 
 ![image](https://user-images.githubusercontent.com/53557479/199143747-1ed038a3-b4ac-435e-9775-23f59eeca7c5.png)
 
-**musicGUI() as of v2.6.1*
+> **musicGUI() as of v2.6.1*
 ***
 
 ## `hotkeysGUI()`
@@ -35,7 +35,7 @@ This function produces a GUI to remind the user of some helpful macros and their
 
 ![image](https://user-images.githubusercontent.com/53557479/199144856-6920ff9b-0c4b-4cb4-8ec1-13c5774e1eb1.png)
 
-**hotkeysGUI() as of v2.6.1*
+> **hotkeysGUI() as of v2.6.1*
 ***
 
 ## `todoGUI()`
@@ -45,7 +45,7 @@ This GUI gives the user instructions on where to start with these scripts and is
 
 ![image](https://user-images.githubusercontent.com/53557479/199145242-3fef436f-770f-4985-8085-ad816b043032.png)
 
-**todoGUI() as of v2.6.1pre2*
+> **todoGUI() as of v2.6.1pre2*
 ***
 
 ## `activeScripts()`
@@ -55,4 +55,4 @@ The scripts/checkboxes presented in this GUI are hard coded and not generated at
 
 ![image](https://user-images.githubusercontent.com/53557479/199145506-b79d5c5d-2cd0-46e3-82d4-10a0202c8946.png)
 
-**activeScripts() as of v2.6.1*
+> **activeScripts() as of v2.6.1*
