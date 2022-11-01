@@ -1,4 +1,4 @@
-The idea to do this was thought up by [TaranVH](https://github.com/TaranVH/2nd-keyboard) a previous editor for LTT. You can watch his [video here](https://www.youtube.com/watch?v=GZEoss4XIgc)
+The idea to do this was thought up by [TaranVH](https://github.com/TaranVH/2nd-keyboard) a previous editor for LTT.
 ***
 To paraphrase Taran;
 
