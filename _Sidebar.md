@@ -20,16 +20,16 @@
 * [QMK.ahk](https://github.com/Tomshiii/ahk/wiki/QMK.ahk)
 
 **Timer Scripts**
-* [adobe fullscreen check.ahk]()
-* [Alt_menu_acceleration_DISABLER.ahk]()
-* [autodismiss error.ahk]()
-* [autosave.ahk]()
-* [gameCheck.ahk]()
-* [Multi-Instance Close]()
+* [adobe fullscreen check.ahk](https://github.com/Tomshiii/ahk/wiki/adobe-fullscreen-check.ahk)
+* [Alt_menu_acceleration_DISABLER.ahk](https://github.com/Tomshiii/ahk/wiki/Alt_menu_acceleration_DISABLER.ahk)
+* [autodismiss error.ahk](https://github.com/Tomshiii/ahk/wiki/autodismiss-error.ahk)
+* [autosave.ahk](https://github.com/Tomshiii/ahk/wiki/autosave.ahk)
+* [gameCheck.ahk](https://github.com/Tomshiii/ahk/wiki/gameCheck.ahk)
+* [Multi-Instance Close](https://github.com/Tomshiii/ahk/wiki/Multi-Instance-Close.ahk)
 
 **Other Scripts**
-* [Hotkey Replacer.ahk]()
-* [checklist.ahk]()
+* [Hotkey Replacer.ahk](https://github.com/Tomshiii/ahk/wiki/Hotkey-Replacer.ahk)
+* [checklist.ahk](https://github.com/Tomshiii/ahk/wiki/checklist.ahk)
 * [right click premiere.ahk]()
 * [Streamdeck AHK]()
 * [PC Startup]()
