@@ -27,8 +27,7 @@ Type: String
 ## `settingsGUI()`
 This GUI allows the user to adjust almost all user adjustable settings all within one place. It can be accessed by either pressing the activation hotkey (`#F1` by default) or by right clicking on the `My Scripts.ahk` tray icon in the task bar, then selecting `Settings`
 
-![image](https://user-images.githubusercontent.com/53557479/199968137-10e79485-8ed0-4730-b107-33cf5b199d63.png)
-
+![image](https://user-images.githubusercontent.com/53557479/201815307-d3f62dae-e52f-4f73-93fd-6f66fae2d97e.png)
 
 > **settingsGUI() as of v2.7*
 
