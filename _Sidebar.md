@@ -31,4 +31,5 @@
 * [Hotkey Replacer.ahk](https://github.com/Tomshiii/ahk/wiki/Hotkey-Replacer.ahk)
 * [checklist.ahk](https://github.com/Tomshiii/ahk/wiki/checklist.ahk)
 * [right click premiere.ahk](https://github.com/Tomshiii/ahk/wiki/right-click-premiere.ahk)
+* [CreateSymLink.ahk](https://github.com/Tomshiii/ahk/wiki/CreateSymLink.ahk)
 * [Streamdeck AHK]()
