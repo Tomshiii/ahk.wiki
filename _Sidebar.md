@@ -32,4 +32,4 @@
 * [checklist.ahk](https://github.com/Tomshiii/ahk/wiki/checklist.ahk)
 * [right click premiere.ahk](https://github.com/Tomshiii/ahk/wiki/right-click-premiere.ahk)
 * [CreateSymLink.ahk](https://github.com/Tomshiii/ahk/wiki/CreateSymLink.ahk)
-* [Streamdeck AHK]()
+* [Streamdeck AHK](https://github.com/Tomshiii/ahk/wiki/Streamdeck-AHK)
