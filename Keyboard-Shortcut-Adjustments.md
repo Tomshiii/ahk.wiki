@@ -11,12 +11,14 @@ Effect Controls="^+4"
 ;[effectControls] (easy searching)
 ```
 Then within the `Keyboard Shortcut Adjustments.ahk` file you'll see;
-```autohotkey
-effectControls := IniRead(ptf.files["KSAini"], "Premiere", "Effect Controls")
+```autoit
+#Include <\Functions\ptf>
+
+effectControls := IniRead(ptf["KSAini"], "Premiere", "Effect Controls")
 ```
 which we can then call in other scripts like;
-```autohotkey
-#Include "%A_ScriptDir%\lib\KSA\Keyboard Shortcut Adjustments.ahk"
+```autoit
+#Include <\KSA\Keyboard Shortcut Adjustments>
 hotkey::
 {
     SendInput(effectControls)
