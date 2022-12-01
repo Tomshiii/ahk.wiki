@@ -46,7 +46,7 @@ While most keys on my keyboard are linked to functions we've defined in other pa
 ## `h::`
 This macro will read the title of an active `Premiere Pro` or `After Effects` window and open the folder for the open project in windows explorer. If no project is open, it will open `commLocation*` in windows explorer.
 
-**`commLocation` is set within the [`ptf` class]()*
+**`commLocation` is set within the [`ptf` class](https://github.com/Tomshiii/ahk/wiki/ptf.ahk)*
 ***
 
 ## `b::`
