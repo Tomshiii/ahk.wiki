@@ -1,14 +1,14 @@
 If you've landed on this page, you're probably looking for something more specific. This page is to collect any remaining functions that haven't been detailed in any other page. The functions on this page are generally found in their own ahk file in `..\lib\Functions\`
 ***
 ### Table of Contents:
-* [errorLog()](#errorLog())
-* [getHotkeys()](#getHotkeys())
-* [floorDecimal()](#floorDecimal())
-* [reload_reset_exit()](#reload_reset_exit())
-* [detect()](#detect())
-* [SplitPathObj()](#SplitPathObj())
-* [getScriptRelease()](#getScriptRelease())
-* [mousedrag()](#mousedrag())
+* [errorLog()](##errorlog)
+* [getHotkeys()](#getHotkeys)
+* [floorDecimal()](#floorDecimal)
+* [reload_reset_exit()](#reload_reset_exit)
+* [detect()](#detect)
+* [SplitPathObj()](#SplitPathObj)
+* [getScriptRelease()](#getScriptRelease)
+* [mousedrag()](#mousedrag)
 ***
 
 ## `errorLog()`
