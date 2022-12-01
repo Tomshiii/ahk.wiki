@@ -1,13 +1,13 @@
 Within the `..\lib\Classes\` directory is a whole bunch of individual class files that give the user access to useful functions of various nature. All (or in case I ever change it, *most*) classes are called like: `class.func()`
 ***
 ### Table of Contents:
-* [tool](#class-tool)
-* [coord](#class-coord)
-* [block](#class-block)
-* [WinGet](#class-WinGet)
-* [Pause](#class-Pause)
-* [Move](#class-Move)
-* [Startup](#class-Startup)
+* [tool](#class-tool-)
+* [coord](#class-coord-)
+* [block](#class-block-)
+* [WinGet](#class-WinGet-)
+* [Pause](#class-Pause-)
+* [Move](#class-Move-)
+* [Startup](#class-Startup-)
 ***
 
 ## class tool {
