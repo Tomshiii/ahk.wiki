@@ -8,7 +8,7 @@
 
 <u>**Classes**</u>
 
-* [ptf]()
+* [ptf](https://github.com/Tomshiii/ahk/wiki/ptf.ahk)
 * [switchTo](https://github.com/Tomshiii/ahk/wiki/switchTo-Functions)
 * [Other Classes](https://github.com/Tomshiii/ahk/wiki/Other-Classes)
 
