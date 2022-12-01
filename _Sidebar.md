@@ -1,53 +1,62 @@
-# [Home](Home)
+A list of `switchTo` Functions complete with definitions.
 
-# Table of Contents
+All `switchTo` functions are contained within a class called `switchTo` and are called like: `switchTo.X()`
 
-<u>**Keyboard Shortcut Adjustments**</u>
+The idea behind these functions was initially showcased by [Taran](https://github.com/TaranVH/2nd-keyboard) a previous editor for LTT.
 
-* [KSA](https://github.com/Tomshiii/ahk/wiki/Keyboard-Shortcut-Adjustments)
+Their main purpose is to;
 
-<u>**Classes**</u>
+* If an instance of the desired program doesn't exist, open it
+* If an instance of the desired program DOES exist, activate it
+* If multiple instances of the desired program exists, cycle between them based off the last active
 
-* [ptf]()
-* [switchTo](https://github.com/Tomshiii/ahk/wiki/switchTo-Functions)
-* [Other Classes](https://github.com/Tomshiii/ahk/wiki/Other-Classes)
+A list of `switchTo.` scripts based off this premise includes;
 
-> Editors
-* [Adobe](https://github.com/Tomshiii/ahk/wiki/Adobe-Functions)
-* [Davinci](https://github.com/Tomshiii/ahk/wiki/Davinci-Resolve-Functions)
+* `switchTo.Explorer()`
+* `switchTo.Premiere()`
+* `switchTo.AE()`
+* `switchTo.Disc()`
+    * I have this function move my discord window to a specific position if it's not already. Check that position at the top of the script
+* `switchTo.Photo()`
+* `switchTo.Firefox()`
+* `switchTo.OtherFirefoxWindow()`
+    * I use this in other functions for various reasons
+* `switchTo.VSCode()`
+* `switchTo.Streamdeck()`
+* `switchTo.Excel()`
+* `switchTo.Word()`
+* `switchTo.WindowSpy()`
+* `switchTo.Edge()`
+* `switchTo.Music()`
+***
 
-> Apps
-* [Discord](https://github.com/Tomshiii/ahk/wiki/Discord.ahk)
-* [VSCode](https://github.com/Tomshiii/ahk/wiki/VSCode.ahk)
+# Other scripts in this file include
 
+## `switchTo.closeOtherWindow()`
+This function when called will close all windows of the desired program EXCEPT the active one. Helpful when you accidentally have way too many windows open.
+```
+switchTo.closeOtherWindow( [program] )
+```
+#### *program*
+Type: *String - Program Information*
+> Either `ahk_exe program.exe` or a `ahk_class x` of the desired program.
+***
 
-> Other lib files
-* [GUI](https://github.com/Tomshiii/ahk/wiki/GUI)
-* [Startup](https://github.com/Tomshiii/ahk/wiki/Startup-Functions)
-* [Windows](https://github.com/Tomshiii/ahk/wiki/Windows-Functions)
-* [Other Functions](https://github.com/Tomshiii/ahk/wiki/Other-Functions)
+## `newWin()`
+This function is specifically designed for my secondary keyboard and works in tandom with the [`switchTo()`](https://github.com/Tomshiii/ahk/wiki/switchTo-Functions) functions.
 
+If the desired program isn't already open, it will run a first instance, if the desired program is already open, it will run a second instance without disrupting the first.
+```
+newWin( [classorexe, activate, runval] )
+```
+#### *classorexe*
+Type: *String*
+> This parameter is just defining whether the function is trying to grab the `ahk_class` or the `ahk_exe` value of the desired program.
 
-<u>**Hotkeys**</u>
+#### *activate*
+Type: *String*
+> This parameter is whatever usually comes after the `ahk_class` or the `ahk_exe` value of the desired program.
 
-* [My Scripts.ahk](https://github.com/Tomshiii/ahk/wiki/My-Scripts.ahk)
-* [QMK.ahk](https://github.com/Tomshiii/ahk/wiki/QMK.ahk)
-* [textreplace.ahk](https://github.com/Tomshiii/ahk/wiki/textreplace.ahk)
-
-<u>**Timer Scripts**</u>
-
-* [adobe fullscreen check.ahk](https://github.com/Tomshiii/ahk/wiki/adobe-fullscreen-check.ahk)
-* [Alt_menu_acceleration_DISABLER.ahk](https://github.com/Tomshiii/ahk/wiki/Alt_menu_acceleration_DISABLER.ahk)
-* [autodismiss error.ahk](https://github.com/Tomshiii/ahk/wiki/autodismiss-error.ahk)
-* [autosave.ahk](https://github.com/Tomshiii/ahk/wiki/autosave.ahk)
-* [gameCheck.ahk](https://github.com/Tomshiii/ahk/wiki/gameCheck.ahk)
-* [Multi-Instance Close](https://github.com/Tomshiii/ahk/wiki/Multi-Instance-Close.ahk)
-
-<u>**Other Scripts**</u>
-
-* [Hotkey Replacer.ahk](https://github.com/Tomshiii/ahk/wiki/Hotkey-Replacer.ahk)
-* [checklist.ahk](https://github.com/Tomshiii/ahk/wiki/checklist.ahk)
-* [right click premiere.ahk](https://github.com/Tomshiii/ahk/wiki/right-click-premiere.ahk)
-* [Streamdeck AHK](https://github.com/Tomshiii/ahk/wiki/Streamdeck-AHK)
-* [CreateSymLink.ahk](https://github.com/Tomshiii/ahk/wiki/CreateSymLink.ahk)
-* [releaseGUI.ahk](https://github.com/Tomshiii/ahk/wiki/releaseGUI.ahk)
+#### *runval*
+Type: *String - Filepath*
+> This parameter is whatever you would normally need to feed into a `Run()` command to open the desired program. Either a full file path, or something along the lines of `explorer.exe`, `firefox.exe`, etc.
