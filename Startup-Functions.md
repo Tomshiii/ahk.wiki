@@ -80,3 +80,6 @@ This function will (on script startup, NOT a reload of the script) loop through 
 
 This function will first attempt to look for `@version` tags, but if none exist in the file it will simply compare the local file to the downloaded file.
 ***
+
+## `updateAHK()`
+This function will check for the latest version of AHK and compare it to the current version, if there is a newer version available it will alert the user and prompt a download.
