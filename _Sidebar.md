@@ -23,7 +23,7 @@
 
 
 > Other lib files
-* [GUIs](https://github.com/Tomshiii/ahk/wiki/GUI)
+* [GUIs](https://github.com/Tomshiii/ahk/wiki/GUIs)
 * [Other Functions](https://github.com/Tomshiii/ahk/wiki/Other-Functions)
 
 
