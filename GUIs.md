@@ -1,6 +1,4 @@
-`GUI.ahk` contains all GUI functions not defined within another function.
-
-It starts off by defining;
+`GUI\..` contains all GUI functions not defined within another function.
 
 ## class tomshiBasic {
 `tomshiBasic` is a small class used to share a few settings across all GUIs in my scripts. This class helps me keep a relatively consistent GUI look across all my scripts, and in the event I want to ever change a setting it can be done here and be shared basically script wide.
@@ -27,13 +25,13 @@ Type: String
 ## `settingsGUI()`
 This GUI allows the user to adjust almost all user adjustable settings all within one place. It can be accessed by either pressing the activation hotkey (`#F1` by default) or by right clicking on the `My Scripts.ahk` tray icon in the task bar, then selecting `Settings`
 
-![image](https://user-images.githubusercontent.com/53557479/205474136-3485ac6b-2af1-45a4-b391-890e55ee9a18.png)
+![image](https://user-images.githubusercontent.com/53557479/208210086-28831258-a30e-40b7-ab51-3cc4343adc6d.png)
 
-> **settingsGUI() as of v2.8.1*
+> **settingsGUI() as of v2.8.2*
 
 ## class gameCheckGUI {
 
-Within `settingsGUI()` is the ability to call another GUI, `gameCheckGUI` which is defined in a class in `..\settingsGUI\gameCheckGUI.ahk` and can be accessed by pressing the `Add game to 'gameCheck.ahk'` button within `settingsGUI()` or by right clicking on the `gameCheck.ahk` tray icon in the taskbar (although accessing it this way cannot autofill the edit boxes). This GUI is designed to allow the user to quickly add games to the `Game List.ahk` file that is read by `gameCheck.ahk`. When the user opens `settingsGUI()` it grabs the `winTitle` and `winProcess` of the active window and stores that information, if the user then opens `gameCheckGUI()` that information is prefilled into the edit boxes so the user can edit it accordingly.
+Within `settingsGUI()` is the ability to call another GUI, `gameCheckGUI` which is defined in a class in `GUI\\gameCheckGUI.ahk` and can be accessed by pressing the `Add game to 'gameCheck.ahk'` menu option button within `settingsGUI()` or by right clicking on the `gameCheck.ahk` tray icon in the taskbar. This GUI is designed to allow the user to quickly add games to the `Game List.ahk` file that is read by `gameCheck.ahk`. When the user opens `settingsGUI()` it grabs the `winTitle` and `winProcess` of the active window and stores that information, if the user then opens `gameCheckGUI()` that information is prefilled into the edit boxes so the user can edit it accordingly - if `gameCheckGUI` is called via the tray icon, that prefill information is generated then.
 
 ![image](https://user-images.githubusercontent.com/53557479/199131020-e705d0b8-0629-4391-8b1d-3540c4598b8f.png)
 
