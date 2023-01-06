@@ -386,7 +386,7 @@ This class allows a timer to be easily generated and expanded on through the use
 # <u>`class obj {`</u>
 This class is a collection of wrapper functions designed to take normal AutoHotkey functions and return their VarRefs as object parameters instead.
 
-Information on these functions can be found [here](https://github.com/Tomshiii/ahk/wiki/obj.ahk).
+Information on these functions can be found [here](https://github.com/Tomshiii/ahk/wiki/Obj-Functions).
 ***
 
 # <u>`class clip {`</u>
