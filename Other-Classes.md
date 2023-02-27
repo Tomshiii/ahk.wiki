@@ -253,13 +253,20 @@ ae.saveCheck       ;// a boolean value of if a save is currently necessary
 ***
 
 ## <u>`ProjClient()`</u>
-This function is designed to retrieve the name of the client using some string manipulation of the dir path within Premiere's/After Effect's title. It uses `ptf.comms` as the "root" dir and expects the next folder in the path to be the client name.
+This function is designed to retrieve the name of the client using some string manipulation of the dir path within Premiere's/After Effect's title. It uses `ptf.comms` as the "root" dir and expects the next folder in the path to be the client name (ie.  will ret).
 ```c#
 winget.ProjClient()
 ```
 ### Return Value
 Type: *String*
 > Returns a string of the clients name.
+
+<u>Example #1</u>
+```ahk
+;// ptf.comms = "E:\comms"
+;// Current project open: `E:\comms\d0yle\polar bowler\polar bowler.prproj`
+client := winget.ProjClient()   ;// returns "d0yle"
+```
 ***
 
 ## <u>`ID()`</u>
