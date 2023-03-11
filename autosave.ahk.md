@@ -1,6 +1,6 @@
 > *This script requires you to properly set the year version of premiere within `settingsGUI()` (<kbd>win + F1</kbd> by default)*
 
-> **Known quirks of this script:** 
+⚠️ **Known quirks of this script:** 
 > - *Can sometimes cause a cut on the `Premiere` timeline.*
 > - *`After Effects` tries to steal focus during saving and may flash from the screen in certain scenarios (explained below)*
 
