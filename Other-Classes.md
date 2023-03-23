@@ -14,8 +14,8 @@ Within the `..\lib\Classes\` directory is a whole bunch of individual class file
 * [clip](#class-clip-)
 * [cmd](#class-cmd-)
 * [keys](#class-keys-)
-* [Mip](#Mip-)
-* [WM](#WM-)
+* [Mip](#class-Mip-)
+* [WM](#class-WM-)
 ***
 
 # <u>class tool {</u>
