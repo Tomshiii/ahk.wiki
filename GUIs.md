@@ -7,6 +7,7 @@
 > - Generate an invisible button to steal focus away from any user generated controls
 > - Set the titlebar to dark mode if enabled
 > - Set all user generated buttons to dark mode if enabled
+> - Set all drop down menus to dark mode if enabled
 ```c#
 MyGui := tomshiBasic( [{FontSize, FontWeight, options, title}] )
 ```
