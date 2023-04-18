@@ -7,8 +7,7 @@ It currently gives the user the option to;
 - Run [`HotkeyReplacer.ahk`](https://github.com/Tomshiii/ahk/wiki/Hotkey-Replacer.ahk)
 - Run my scripts at PC startup by generating a shortcut between `..\PC Startup\PC Startup.ahk` & `C:\Users\A_UserName\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup`
 - Run `adobeKSA.ahk` to parse through the user's `Premiere` & `After Effects` keyboard shortcut file and automatically assign their shortcuts to `KSA.ini` values
-> *This process is **NOT** perfect, some values may still be entered incorrectly or just outright skipped due to the nature of trying to convert the way adobe stores their values to the way ahk can read them.*
->> It also doesn't help that Premiere & After Effects store their data differently making it even more prone to small errors. **Please** report any issues with this process or any errors you come across, making sure to provide as much information as possible.
+    > Learn more about [adobeKSA.ahk here](https://github.com/Tomshiii/ahk/wiki/adobeKSA.ahk)
 
 ![image](https://user-images.githubusercontent.com/53557479/232787558-6778fad7-f4ec-4e5f-996d-9a6249638088.png)
 
