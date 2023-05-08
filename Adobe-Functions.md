@@ -11,6 +11,7 @@ If you have (complete) images for another version (and it doesn't require any co
 * [After Effects](#After-Effects)
 * [Photoshop](#Photoshop)
 * [Premiere](#Premiere)
+* [Premiere - Excalibur](#premiere---excalibur)
 ***
 
 # After Effects
