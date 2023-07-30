@@ -696,7 +696,7 @@ Type: *String*
 > This paramater is the ip location of your network drive.
 ***
 
-## <u>`cmd.mapDrive()`</u>
+## <u>`cmd.inUseDrives()`</u>
 This function will unmap the desired mapped drive location, then remap your desired drive letter to the desired ip address.
 ```c#
 cmd.inUseDrives()
