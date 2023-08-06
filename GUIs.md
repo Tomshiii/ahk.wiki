@@ -83,10 +83,10 @@ The scripts/checkboxes presented in this GUI are hard coded and not generated at
 # <u>`class trimGUI {`</u>
 A class to encapsulate a GUI that allows the user to quickly and easily Trim a file using `ffmpeg`
 
-![image](https://user-images.githubusercontent.com/53557479/236603202-91a5256b-b464-44b2-bb6f-cb8b8c87ab0e.png)
+![image](https://github.com/Tomshiii/ahk/assets/53557479/7baa2f87-b145-410d-88af-53b801a22b31)
 
 
-> **trimGUI as of v2.11.1*
+> **trimGUI as of v2.12.1*
 ***
 
 # <u>`remapDrive.ahk`</u>
