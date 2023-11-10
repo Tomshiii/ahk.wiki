@@ -1,6 +1,6 @@
 # <u>class obj {</u>
 This class is a collection of wrapper functions designed to take normal AutoHotkey functions and return their VarRefs as object parameters instead.
-**
+***
 A lot of functions in this class are likely to end up with the same parameters so instead of copying them over and over I'll define them here;
 #### *winTitle*
 Type: *String*
