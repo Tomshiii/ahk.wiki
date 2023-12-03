@@ -10,7 +10,7 @@
 
 ## Windows
 - Install [chocolatey](https://chocolatey.org/install) by performing the following;
-> With `PowerShell`, you must ensure `Get-ExecutionPolicy` is not `Restricted`. We suggest using `Bypass` to bypass the policy to get things installed or `AllSigned` for quite a bit more security.
+> With `PowerShell`, you must ensure [`Get-ExecutionPolicy`](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-7.4) is not `Restricted`. We suggest using `Bypass` to bypass the policy to get things installed or `AllSigned` for quite a bit more security.
 >
 > Run an elevated powershell window and send;
 > ```pwsh
