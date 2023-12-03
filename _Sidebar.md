@@ -64,4 +64,4 @@
 
 * [Install Package Manager](https://github.com/Tomshiii/ahk/wiki/Install-Package-Manager)
 * [Install ffmpeg](https://github.com/Tomshiii/ahk/wiki/Install-ffmpeg)
-* [Install yt-dlp](https://github.com/Tomshiii/ahk/wiki/Install-yt-dlp)
+* [Install yt-dlp](https://github.com/Tomshiii/ahk/wiki/Install-yt%E2%80%90dlp)
