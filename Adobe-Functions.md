@@ -380,6 +380,16 @@ Type: *String*
 > This parameter is the hotkey to send to premiere to zoom however you wish
 ***
 
+## <u>`prem.swapChannels()`</u>
+This function is mostly designed for my own workflow and isn't really built out with an incredible amount of logic.  
+It is designed to swap the L/R channel on a single track stereo file.  attempting to use this script on anything else will either produce unintended results or will simply not function at all.
+```c#
+prem.swapChannels( [{mouseSpeed := 2}] )
+```
+### *mouseSpeed*
+Type: *Integer*
+> Set the mouse speed
+***
 # PremiereRemote
 This section is any functions directly tied to [PremiereRemote](https://github.com/Tomshiii/ahk/wiki/PremiereRemote).
 
@@ -446,16 +456,6 @@ Type: *String*
 Type: *Boolean*
 ***
 
-## <u>`prem.swapChannels()`</u>
-This function is mostly designed for my own workflow and isn't really built out with an incredible amount of logic.  
-It is designed to swap the L/R channel on a single track stereo file.  attempting to use this script on anything else will either produce unintended results or will simply not function at all.
-```c#
-prem.swapChannels( [{mouseSpeed := 2}] )
-```
-### *mouseSpeed*
-Type: *Integer*
-> Set the mouse speed
-***
 # Premiere - Excalibur
 A collection of functions used in combination with the `Excalibur` extension for `Premiere Pro`
 
