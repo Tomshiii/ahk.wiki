@@ -73,7 +73,7 @@ Determines whether all UIA values will be checked on first use or if they will b
 
 ### Adjust
 - [ ] \> ***\`adobeTemp()\` Limit (GB)***  
-How large the user's definied [cache dir]() can get before `startup().adobeTemp()` will clear it.
+How large the user's definied [cache dir](https://github.com/Tomshiii/ahk/wiki/settingsGUI()#editors) can get before `startup().adobeTemp()` will clear it.
 - [ ] \> ***\`adobe fullscreen check.ahk\` check rate (sec)***  
 - [ ] \> ***\`autosave.ahk\` save rate (min)***  
 - [ ] \> ***\`gameCheck.ahk\` check rate (sec)***  
