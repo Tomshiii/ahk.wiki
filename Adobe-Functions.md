@@ -400,8 +400,8 @@ prem.escFxMenu( [{onFailure := "{Escape}"}] )
 ### *onFailure*
 Type: *String*
 > This parameter defines what the function will send in the event that the active window isn't defined
-```
 ***
+
 # PremiereRemote
 This section is any functions directly tied to [PremiereRemote](https://github.com/Tomshiii/ahk/wiki/PremiereRemote).
 
