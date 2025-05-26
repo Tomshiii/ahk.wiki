@@ -4,7 +4,8 @@
 This tool offers multiple advantages for my repo, such as;  
 - More directly telling Premiere to `save` resulting in less issues
 - Directly change clip properties like `zoom`, `x/y`, `anchor point`, etc. Meaning less keystrokes needing to be sent
-- Directly receive the current project path
+- Ensure the correct sequence remains focused
+- Adjust the levels property and add keyframes
 
 > [!Caution]
 > [NodeJS](https://nodejs.org/) is required before any further steps can be taken. I do not offer any automation to step through this process as it can be a little involved depending on how you choose to install it.
