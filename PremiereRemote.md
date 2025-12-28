@@ -48,7 +48,7 @@ prem.__remoteFunc("saveProj")
 entirePath := prem.__remoteFunc("projPath", true)
 
 ;// an example with variables
-this.__remoteFunc("setZoomOfCurrentClip",, "zoomLevel=" String(scale), "xPos=" String(x), "yPos=" String(y), "anchorX=" String(anchorX), "anchorY=" String(anchorY))
+prem.__remoteFunc("setZoomOfCurrentClip",, "zoomLevel=" String(scale), "xPos=" String(x), "yPos=" String(y), "anchorX=" String(anchorX), "anchorY=" String(anchorY))
 ```
 > [!Warning]
 > I will always do my best to try provide fallback code in scenarios where I use a PremiereRemote function (although it isn't always possible), but as a precautionary warning; this fallback code may not be actively maintained and may, over time, slowly break or stop working.  
