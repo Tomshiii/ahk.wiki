@@ -9,7 +9,7 @@ Due to to customisable nature of Adobe and a few inconsistencies between differe
 <div align="center">
 
 ### ⚠️ Keep up to date ⚠️
-[Known issues](https://github.com/users/Tomshiii/projects/2) and planned [features/changes](https://github.com/users/Tomshiii/projects/1) can be tracked from the [Projects](https://github.com/Tomshiii/ahk/projects?query=is%3Aopen) page.
+Make sure to check the [Planned Changes](https://github.com/users/Tomshiii/projects/1) project page to see if any small bugs/features are currently being tracked/worked on.
 </div>
 
 ***
