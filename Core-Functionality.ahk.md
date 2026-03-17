@@ -1,4 +1,3 @@
-# Core Functionality
 `Core Functionality.ahk` is a persistent background script that provides shared object access across multiple AutoHotkey scripts using Windows COM registration. This enables scripts to communicate with common class instances (like `prem`, `UserSettings`, etc.) without needing to recreate them in each script.
 
 This is achieved via the `ObjRegisterActive()` function and the `CLSID_Objs` helper class, which registers objects with unique CLSIDs (Class Identifiers) that other scripts can access.
