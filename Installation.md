@@ -28,6 +28,9 @@ To use any of my classes/functions in your own scripts you can add them like so;
 #Include Classes\[script.ahk]
 #Include Functions\[script.ahk]
 ```
+> [!Note]
+> If you use any scripts that require `Core Functionality.ahk` in any way, you must ensure `Core Functionality.ahk` is open and fully loaded before any of those scripts are run
+
 > [!Caution]
 > - Do not store any of your own scripts in the directory you selected to install my repo, that folder may be wiped during any update processes and no backups will be created prior. You **may** lose anything you store in there.
 > - If you are using any of my scripts in your own workflow, it is recommended that you always ensure `Core Functionality.ahk` is run before any other script that calls anything from my repo. This can be achieved by following a similar layout to the scripts in `..\PC Startup\`. During installation `Initialise.ahk` has a shortcut created in `shell:startup` to run on pc startup and should launch `Core Functionality.ahk`, but if you don't follow the examples and ensure your own scripts run after this one you may run into some errors.
