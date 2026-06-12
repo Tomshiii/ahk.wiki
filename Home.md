@@ -1,67 +1,31 @@
-# [Home](Home)
+Welcome to the documentation for Tomshi's ahk scripts!
 
-# Table of Contents
+These scripts are designed to make working within `Adobe Premiere Pro` and `Adobe After Effects` more optimised and efficient. They also contain a bunch of features to make navigating windows easier.
 
-* [Installation](https://github.com/Tomshiii/ahk/wiki/Installation)
-* [Core Functionality.ahk](https://github.com/Tomshiii/ahk/wiki/Core-Functionality.ahk)
+Due to to customisable nature of Adobe and a few inconsistencies between different instances of windows, my scripts are ***NOT*** plug and play and require a fair amount of initial setup before you can get going. Please be sure to read this page thoroughly as all steps need to be followed or you may run into issues.
 
-<u>**Keeping Track**</u>
+***
 
-* [Known Issues & Planned Changes](https://github.com/users/Tomshiii/projects/1)
+<div align="center">
 
-<u>**Keyboard Shortcut Adjustments**</u>
+### ⚠️ Keep up to date ⚠️
+Make sure to check the [Planned Changes](https://github.com/users/Tomshiii/projects/1) project page to see if any small bugs/features are currently being tracked/worked on.
+</div>
 
-* [KSA](https://github.com/Tomshiii/ahk/wiki/Keyboard-Shortcut-Adjustments)
+***
 
-<u>**libs & Classes**</u>
+### AHK Version Information:
+This repo is designed and maintained to work in the `ahk v2.0`. They will not function in versions below `v2.0` and will likely have issues in the `v2.1 alpha` as well.
 
-* [ptf](https://github.com/Tomshiii/ahk/wiki/ptf.ahk)
-* [switchTo](https://github.com/Tomshiii/ahk/wiki/switchTo-Functions)
-* [Startup](https://github.com/Tomshiii/ahk/wiki/Startup-Functions)
-* [obj](https://github.com/Tomshiii/ahk/wiki/Obj-Functions)
-* [Other Classes](https://github.com/Tomshiii/ahk/wiki/Other-Classes)
+***
 
-> Editors
-* [Adobe](https://github.com/Tomshiii/ahk/wiki/Adobe-Functions)
-* [Premiere_RightClick](https://github.com/Tomshiii/ahk/wiki/Premiere_RightClick.ahk)
-* [PremiereRemote](https://github.com/Tomshiii/ahk/wiki/PremiereRemote)
-* [UIA](https://github.com/Tomshiii/ahk/wiki/UIA)
-* [Davinci](https://github.com/Tomshiii/ahk/wiki/Davinci-Resolve-Functions)
+### Installation
+Checkout the [Installation Page](https://github.com/Tomshiii/ahk/wiki/Installation) for detailed instructions on how to install my repo.
 
-> Apps
-* [Discord](https://github.com/Tomshiii/ahk/wiki/Discord.ahk)
-* [VSCode](https://github.com/Tomshiii/ahk/wiki/VSCode.ahk)
-* [Other Apps](https://github.com/Tomshiii/ahk/wiki/Other-Apps)
+***
 
+This wiki contains documentation for just about everything relating to my scripts - feel free to poke around to get a better understanding of what they can do!
 
-> Other lib files
-* [GUIs](https://github.com/Tomshiii/ahk/wiki/GUIs)
-    * [settingsGUI](https://github.com/Tomshiii/ahk/wiki/settingsGUI())
-* [Other Functions](https://github.com/Tomshiii/ahk/wiki/Other-Functions)
-
-
-<u>**Hotkeys**</u>
-
-* [My Scripts.ahk](https://github.com/Tomshiii/ahk/wiki/My-Scripts.ahk)
-* [QMK.ahk](https://github.com/Tomshiii/ahk/wiki/QMK.ahk)
-* [textreplace.ahk](https://github.com/Tomshiii/ahk/wiki/textreplace.ahk)
-
-<u>**Timer Scripts**</u>
-
-* [adobe fullscreen check.ahk](https://github.com/Tomshiii/ahk/wiki/adobe-fullscreen-check.ahk)
-* [Alt_menu_acceleration_DISABLER.ahk](https://github.com/Tomshiii/ahk/wiki/Alt_menu_acceleration_DISABLER.ahk)
-* [autosave.ahk](https://github.com/Tomshiii/ahk/wiki/autosave.ahk)
-* [gameCheck.ahk](https://github.com/Tomshiii/ahk/wiki/gameCheck.ahk)
-* [Multi-Instance Close](https://github.com/Tomshiii/ahk/wiki/Multi-Instance-Close.ahk)
-
-<u>**Other Scripts**</u>
-
-* [checklist.ahk](https://github.com/Tomshiii/ahk/wiki/checklist.ahk)
-* [Streamdeck AHK](https://github.com/Tomshiii/ahk/wiki/Streamdeck-AHK)
-* [ExplorerDialogPathSelector.ahk](https://github.com/Tomshiii/ahk/wiki/ExplorerDialogPathSelector.ahk)
-
-<u>**Other Guides**</u>
-
-* [Install Package Manager](https://github.com/Tomshiii/ahk/wiki/Install-Package-Manager)
-* [Install ffmpeg](https://github.com/Tomshiii/ahk/wiki/Install-ffmpeg)
-* [Install yt-dlp](https://github.com/Tomshiii/ahk/wiki/Install-yt%E2%80%90dlp)
+#### Just to be aware:
+- If you wish to pick and choose scripts, or even try and move code out of my scripts to use elsewhere on your own, take note of any `#Includes` at the top of each script! They will tell you what other scripts the code might need to function correctly!
+- This repo makes use of some `ImageSearch` (especially for `Premiere`) and as such things *might* not work right out of the box. If you run into any issues with scripts just not finding their respective images, you may need to take your own screenshots and replace those within `..\Support Files\ImageSearch\`
