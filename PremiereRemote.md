@@ -12,13 +12,9 @@ This tool offers multiple advantages for my repo, such as;
 
 ### Installation
 `PremiereRemote` should get installed alongside the installation of my repo, but if for any reason you need to reinstall;  
-You may either follow the installation steps listed in the github repo itself or run the `..\Support Files\Release Assets\Install Packages\installPremRemote.ahk` file within this repo.
+As I have made some modifications to the files used by Premiere remote, it is recommended that the user installs it by running; `..\Support Files\Release Assets\Install Packages\installPremRemote.ahk` file within this repo.
 
 Then as long as you have the PremiereRemote extension window open within Premiere, you're set!
-
-> [!Tip]
-> You can run `..\Streamdeck AHK\PremiereRemote\enable unsigned extensions.ahk` in this repo to ensure the correct regedit values are added. Otherwise, installing using `..\Support Files\Release Assets\Install Packages\installPremRemote.ahk` will do so automatically.  
-> Additionally, I have made some changes to some of the files used by PremiereRemote. If you want full functionality from my repo, either install using `installPremRemote.ahk` or run `..\Backups\Adobe Backups\Premiere\PremiereRemote\replacePremRemote.ahk`
 
 > [!Note]
 > If you ever change any of the custom code found in the `A_AppData \Adobe\CEP\extensions\PremiereRemote\host\src\` folder, you will need to run `..\Streamdeck AHK\PremiereRemote\resetNPM.ahk` and then close/reopen the PremiereRemote extension window within Premiere for changes to take effect.  
