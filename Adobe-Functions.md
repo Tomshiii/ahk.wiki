@@ -643,11 +643,8 @@ This function is a wrapper function to toggle `Show Duplicate Frame Markers`.
 > [!Important]
 > While this function is intended to be used with [`HotkeylessAHK`](<https://github.com/sebinside/HotkeylessAHK>), it isn't strictly necessary.
 ```c#
-prem.changeDupeFrameMarkers( [toggleHotkey] )
+prem.changeDupeFrameMarkers()
 ```
-#### *toggleHotkey*
-Type: *String*
-> The hotkey string that will be sent to `SendInput` to toggle the setting.
 ***
 
 ## <u>`prem.toggleEnabled()`</u>
