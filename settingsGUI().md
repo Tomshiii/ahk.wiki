@@ -3,7 +3,7 @@ This GUI allows the user to adjust almost all user adjustable settings all withi
 
 <img width="745" height="466" alt="image" src="https://github.com/user-attachments/assets/d6a2fa53-0bed-4b8a-83e2-d6be5db58445" />
 
-> *settingsGUI() as of v2.17.0*
+> *settingsGUI() as of v2.18.1*
 
 ## Options
 
