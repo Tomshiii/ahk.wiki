@@ -1,16 +1,17 @@
 # Steps to Install
 
 ## <u>Prerequisites</u>
-> [!Warning]
-> `nodejs` & `PremiereRemote` are both **requirements** for my repo's functionality. As of `Release v2.18.0` they will both be installed alongside my repo.
+> [!Caution]
+> `nodejs`, `docker` & `PremiereRemote` are **requirements** for my repo's functionality. `nodejs` & `PremiereRemote` will attempt to be installed alongside the repo, the user is expected to install `docker` on their own.
 
 - Download and install [AHK v2.0](https://www.autohotkey.com/v2/).
-- Download the [latest release](https://github.com/Tomshiii/ahk/releases)
+- Download and install [docker](https://www.docker.com/products/docker-desktop/)
+- Download and install the [latest release](https://github.com/Tomshiii/ahk/releases)
 - Download and install either;
    - [Notepad++](https://notepad-plus-plus.org/downloads/)
      - Then download and install the [ahk language for notepad++](https://www.autohotkey.com/boards/viewtopic.php?t=50)
    - [VSCode](https://code.visualstudio.com/)
-     - Then install an AHK extension by `thqby` within the program for a more complete package.
+     - Then install the AHK extension by `thqby` within the program for a more complete package.
 
 ## <u>Installation</u>
 Once you've followed the steps above, simply run the release `.exe` and follow the onscreen instructions.  
