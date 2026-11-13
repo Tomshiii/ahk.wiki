@@ -80,13 +80,6 @@ A GUI that allows the user to quickly and easily remap a network location to a d
 > *reencodeGUI.ahk as of v2.14.2*
 ***
 
-# <u>`enable unsigned extensions.ahk`</u>
-
-![image](https://github.com/user-attachments/assets/f094432b-0883-49fd-bfc3-3ba609df6ce7)
-
-> *enable unsigned extensions.ahk as of v2.14.12*
-***
-
 # <u>adjust audio.ahk</u>
 
 ![image](https://github.com/user-attachments/assets/21633053-66d0-4573-950d-2a0eff825f2c)
@@ -95,9 +88,8 @@ A GUI that allows the user to quickly and easily remap a network location to a d
 ***
 
 # <u>multi-dl.ahk</u>
-<img src="https://github.com/user-attachments/assets/4f1b7bbc-65cf-4ca3-b1a4-a9b095ab6562" width="320"/>
-<img src="https://github.com/user-attachments/assets/a6e1d42c-c45f-4e0e-8191-4c85f42e8d76" width="320"/>
-<img src="https://github.com/user-attachments/assets/44f87a81-8544-4bd6-8c8b-06972498551b"  width="320"/>
+<img src="https://github.com/user-attachments/assets/f74d1cf5-26c5-4ef4-9755-850184cc8cf5" width="320"/>
+<img src="https://github.com/user-attachments/assets/b298121c-dbf5-40c9-90cb-a71c17a00edb" width="320"/>
 
 > *multi-dl.ahk as of v2.17.0*
 
