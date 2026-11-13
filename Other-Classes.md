@@ -28,6 +28,8 @@ Within the `%AppData%\tomshi\lib\Classes\` directory is a whole bunch of individ
 * [cursor](#class-cursor-)
 * [zip](#class-zip-)
 * [docker](#class-docker-)
+* [notifyExt](#class-notifyExt-)
+* [topBorder](#class-topBorder-)
 ***
 
 # <u>`class tool {`</u>
@@ -919,7 +921,7 @@ clipStorage.open()
 This class encapsulates often used cmd functions.
 
 ## <u>`cmd.run()`</u>
-Ths function stores the current clipboard and then clears it.
+This function is a wrapper to quickly send custom commands to the command line using `Run` or `RunWait`.
 ```c#
 cmd.run( [{admin := false, wait := true, keepWindow := false, runParams*}] )
 ```
@@ -942,12 +944,14 @@ Type: *Variadic | String*
 > In order they are; the command you wish to pass to the command line, the working directory you wish for the command line to start from and finally, any options you wish for `Run` to use.
 
 ### Return Value
-Type: *Integer | Object*
-> If `wait` is passed as true, this function will return an object containing the exit code & the window PID. Otherwise just the PID will be returned as an integer.
+Type: *Object | Integer | Boolean*
+> If `wait` is `true`, this function returns an object containing the exit code & the window PID: `{exitCode, PID}`. Otherwise just the PID is returned as an integer.
+>
+> If `Run`/`RunWait` throws, the error is passed to `errorLog()` and the function returns `false` (when `wait` is `false`) or an object whose `exitCode` and `PID` are both `null` (when `wait` is `true`).
 ***
 
 ## <u>`cmd.result()`</u>
-This function attempts to send commands to the command results and return the results.
+This function sends commands to the command line and returns the response, and optionally the exit code.
 
 > Parts of this function originate from the [documentation](https://lexikos.github.io/v2/docs/commands/Run.htm#Examples) & other parts originate from [DepthTrawler](https://discord.com/channels/115993023636176902/1209347616513720342/1209485394270224406) from the ahk discord.
 ```c#
@@ -956,28 +960,41 @@ cmd.result( [command {, hide := true, returnObj := false, workingDir := ""}] )
 #### *command*
 Type: *String*
 > This parameter is the command you wish to send to the command line.
+>
+> When `hide` is `true`, commands containing any of `& | < > ^ %` are run through `cmd /S /C "command"` so that operators such as `&&`, `|`, `>` and `2>&1` work. Commands without those characters are launched directly and fall back to `cmd /S /C` if the direct launch fails.
 
 #### *hide*
 Type: *Boolean*
-> This parameter whether the user wishes for the cmd window to launch hidden or not.
+> This parameter is whether the user wishes for the command to run with no visible window. Defaults to `true`.
+>
+> If `true`, the command is run through `pipeCommand()`. If `false`, it is run through `WScript.Shell.Exec`. Output is captured either way, so a visible window will not display it.
 
 #### *returnObj*
 Type: *Boolean*
-> This parameter determines whether you wish for the function to return a string containing the response or an object containing `StdOut`, `StdErr` & `ExitCode`. Defaults to `false`
+> This parameter determines whether you wish for the function to return a string containing the response or an object containing the response, both output streams and the `ExitCode`. Defaults to `false`.
 
 #### *workingDir*
 Type: *String*
-> This parameter is the working dir that will be passed to `pipeCommand()` if `hide` is set to `true`
+> This parameter is the working dir to run the command from. It is passed to `pipeCommand()` if `hide` is `true`, otherwise it is applied by prefixing the command with `cd /d`.
 
 ### Return Value
 Type: *String | Object*
-> The function will either a string containing the response from the commandline or an object containing `StdOut`, `StdErr` & `ExitCode`. The type it returns is determined by the `returnObj` parameter and will return a string by default.
+> The type returned is determined by `returnObj`:
+>
+> | `returnObj` | Returns |
+> |---|---|
+> | `false` | A string containing `StdOut`, or `StdErr` if `StdOut` is empty |
+> | `true` | An object `{response, StdOut, StdErr, ExitCode}` |
+>
+> `response` holds `StdOut`, or `StdErr` if `StdOut` is empty. The object has the same shape whether `hide` is `true` or `false`.
+>
+> Always check `ExitCode` for success rather than testing whether the output is empty.
 ***
 
 ## <u>`cmd.httpGet()`</u>
-Uses a comobj to make a http request.
+Uses a ComObject to make an HTTP GET request, retrying when the connection is dropped.
 ```c#
-cmd.httpGet( [url {, async := false}] )
+cmd.httpGet( [url {, async := false, retries := 3, timeoutMs := 5000}] )
 ```
 #### *url*
 Type: *String*
@@ -985,10 +1002,19 @@ Type: *String*
 
 #### *async*
 Type: *Boolean*
-> Determines whether to send the command synchronous or asynchornously.
+> If `false`, `Send()` blocks until the response arrives; if `true`, `Send()` returns immediately and `WaitForResponse()` then blocks until the response is ready. Either way this function does not return until the request completes.
+
+#### *retries*
+Type: *Integer*
+> The total number of attempts to make (not additional retries) when the connection is terminated abnormally.
+
+#### *timeoutMs*
+Type: *Integer*
+> Timeout in `ms`, applied separately to each of the DNS resolve, connect, send, and receive stages. Use `0` to wait indefinitely.
 
 #### Return Value
 Type: *String | null*
+> The response text, or `null` if the request failed.
 ***
 
 ## <u>`cmd.mapDrive()`</u>
@@ -997,8 +1023,8 @@ This function will unmap the desired mapped drive location, then remap your desi
 cmd.mapDrive( [driveLocation, networkLocation {, persistent := true}] )
 ```
 #### *driveLocation*
-Type: *String*
-> This paramater is the drive letter you wish to remap. Do **not** include `:`
+Type: *Integer*
+> The numeric position of the drive letter in the alphabet (`1` = `A`, `14` = `N`, etc). Do **not** include `:`
 
 #### *networkLocation*
 Type: *String*
@@ -2372,4 +2398,157 @@ Type: *String*
 
 ### Return Value
 Type: *Boolean*
+***
+
+# <u>`class notifyExt {`</u>
+A class designed to make interfacing with the third party library [Notify](<https://github.com/XMCQCX/NotifyClass-NotifyCreator/tree/main>) easier. Actions are sent to `Core Functionality.ahk` for processing to ensure functions called from `HotkeylessAHK.ahk` don't leave behind a crashed GUI once finished.
+
+
+## <u>`showIfNotExist()`</u>
+Syntatic sugar for only using `Notify.Show()` if the tag doesn't already exist. A command is sent to `Core Functionality.ahk` to process all `Notify` GUIs there so scripts that exit early do not leave a crashed GUI behind.
+```c#
+notifyExt.showIfNotExist( [tag {, title := '', msg := '', image := '', sound := '', callback := '', options := '', doWinWait := false}] )
+```
+
+#### *tag*
+Type: *String*
+> The `tag` to pass to `Notify.Show()` to descern between Notify GUIs.
+
+> [!Caution]
+> Do NOT respecify the `tag` again in `options`
+
+#### *title*/*msg*/*image*/*sound*
+Type: *String*
+> All values to pass through to `Notify.Show()`
+
+#### *callback*
+> Currently does nothing
+
+#### *options*
+Type: *String*
+> The options string to pass through to `Notify.Show()`. If unspecified some defaults are applied;
+> `show=Fade@250 hide=Fade@250 dga=1 dur=8`
+
+#### *doWinWait*
+Type: *Boolean*
+> Defines whether to wait for the tagged GUI to appear before continuing. Times out after `1s`. Defaults to `false`
+***
+
+## <u>`deleteIfExist()`</u>
+Deletes the requested `Notify` GUI if it exists. A command is sent to `Core Functionality.ahk` to process deletion of all `Notify` GUIs for the specified tag.
+```c#
+notifyExt.deleteIfExist( [tag {, force := false, minTime := 1500}] )
+```
+
+#### *tag*
+Type: *String*
+> The `tag` to pass to `Notify.Show()` to descern between Notify GUIs.
+
+#### *force*
+Type: *Boolean*
+> Passes `force` to `Notify.Destroy()`. Defaults to `false`
+
+#### *minTime*
+Type: *Integer*
+> The minimum amount of time (in `ms`) that the GUI should have shown for in total before being deleted. Useful to ensure GUIs are deleted too quickly in situations where runtime may vary. Defaults to `1500`
+***
+
+## <u>`checkMultiple()`</u>
+Determines if multiple `Notify` GUIs exist.
+```c#
+notifyExt.checkMultiple( [tag] )
+```
+
+#### *tag*
+Type: *String*
+> The `tag` to pass to `Notify.Show()` to descern between Notify GUIs.
+
+#### Return Value
+Type: *Array | false*
+> If there are multiple GUIs; returns an array of all `hwnd`. Else; `false`
+***
+
+## <u>`destroyDupes()`</u>
+Destroys duplicate `Notify` GUIs if they exist. Command is executed instantly and locally.
+```c#
+notifyExt.destroyDupes( [tag {, force := false}] )
+```
+
+#### *tag*
+Type: *String*
+> The `tag` to pass to `Notify.Show()` to descern between Notify GUIs.
+
+#### *force*
+Type: *Boolean*
+> Passes `force` to `Notify.Destroy()`. Defaults to `false`
+***
+
+# <u>`class topBorder {`</u>
+This class toggles `AlwaysOnTop` on a window and draws a coloured border around it so it's obvious which windows are pinned. The border is **persistent**: windows may reset a custom border colour when the window loses focus, so this class registers a shell hook and reapplies the border to every tracked window whenever the active window changes.
+
+> [!Note]
+> The border requires windows 11 (`10.0.22000` or higher). On older versions `AlwaysOnTop` is still toggled, but no border is drawn.
+
+The class holds a static default that can be changed if you wish to alter the border colour globally;
+```ahk
+topBorder.colour := 0x1195F5 ;// COLORREF (0x00BBGGRR) - this value is orange (#F59511)
+```
+***
+
+## <u>`topBorder.toggle()`</u>
+Toggles `AlwaysOnTop` for the desired window and applies/removes the border to match. Windows that have the border applied are tracked until the border is toggled off or the window closes.
+
+The shell hook that keeps the border persistent is registered the first time this function is called.
+```c#
+topBorder.toggle( [{winTitle := "A", colour?}] )
+```
+#### *winTitle*
+Type: *String*
+> The `WinTitle` of the window you wish to toggle. Defaults to the active window.
+
+#### *colour*
+Type: *Integer*
+> The colour of the border as a `COLORREF` (`0x00BBGGRR`).
+>
+>> This parameter is **only used if `winTitle` is not `"A"`**. When toggling the active window, `topBorder.colour` is always used. If omitted, `topBorder.colour` is used.
+
+### Return Value
+Type: *null*
+> This function does not return a value. If an error occurs it is passed to `errorLog()`.
+
+<u>Example #1</u>
+```ahk
+#t::topBorder.toggle()                                  ;// toggle the active window (default colour)
+#y::topBorder.toggle("ahk_exe notepad.exe")             ;// toggle a specific window (default colour)
+#u::topBorder.toggle("ahk_exe notepad.exe", 0x00FF00)   ;// toggle a specific window with a green border
+```
+***
+
+## <u>`topBorder.draw()`</u>
+Applies or removes the border on a window using `DwmSetWindowAttribute`. This only applies the border once and does not track the window - the border may be reset by windows when the window loses focus. Use `topBorder.toggle()` if you need the border to persist.
+```c#
+topBorder.draw( [hwnd, enable {, colour := topBorder.colour}] )
+```
+#### *hwnd*
+Type: *Integer*
+> The hwnd of the window you wish to adjust.
+
+#### *enable*
+Type: *Boolean*
+> `true` to apply the border, `false` to remove it.
+
+#### *colour*
+Type: *Integer*
+> The colour of the border as a `COLORREF` (`0x00BBGGRR`). Defaults to `topBorder.colour`.
+
+### Return Value
+Type: *void*
+> This function does not return a value. It does nothing if the windows version is lower than `10.0.22000`.
+
+<u>Example #1</u>
+```ahk
+topBorder.draw(WinExist("A"), true)           ;// orange border on the active window
+topBorder.draw(WinExist("A"), true, 0x00FF00) ;// green border
+topBorder.draw(WinExist("A"), false)          ;// remove the border
+```
 ***
