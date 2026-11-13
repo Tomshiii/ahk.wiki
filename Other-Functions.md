@@ -1,7 +1,6 @@
 If you've landed on this page, you're probably looking for something more specific. This page is to collect any remaining functions that haven't been detailed in any other page. The functions on this page are generally found in their own ahk file in `..\lib\Functions\`
 ***
 ### Table of Contents:
-* [alwaysOnTop()](#alwaysOnTop)
 * [change_msgButton()](#change_msgButton)
 * [checkImg()](#checkImg)
 * [checkInternet()](#checkInternet)
@@ -11,7 +10,6 @@ If you've landed on this page, you're probably looking for something more specif
 * [detect()](#detect)
 * [determineAdobeVer()](#determineAdobeVer)
 * [resetOrigDetect()](#resetOrigDetect)
-* [drawBorder()](#drawBorder)
 * [fastWheel()](#fastWheel)
 * [floorDecimal()](#floorDecimal)
 * [generateAdobeShortcut()](#generateAdobeShortcut)
@@ -21,6 +19,7 @@ If you've landed on this page, you're probably looking for something more specif
 * [getHTMLTitle()](#getHTMLTitle)
 * [getLocalVer()](#getLocalVer)
 * [getScriptRelease()](#getScriptRelease)
+* [getSystemLocale()](#getSystemLocale)
 * [getWindowScale()](#getWindowScale)
 * [isDoubleClick()](#isDoubleClick)
 * [isURL()](#isURL)
@@ -36,13 +35,6 @@ If you've landed on this page, you're probably looking for something more specif
 * [useNVENC()](#useNVENC)
 * [validateTypes()](#validateTypes)
 * [youMouse()](#youMouse)
-***
-
-## <u>`alwaysOnTop()`</u>
-This function will toggle the desired window (the active window by default) and attempt to draw an orange border around it (`win11` only).
-```c#
-alwaysOnTop( [{winTitle := "A"}] )
-```
 ***
 
 ## <u>`change_msgButton()`</u>
@@ -230,6 +222,16 @@ Type: *String*
 ### Return Value
 Type: *String*
 > This function returns a string containing the latest version number.
+***
+
+## <u>`getSystemLocale()`</u>
+Returns the current system `Locale`. ie; `en_US`
+```c#
+getSystemLocale()
+```
+
+### Return Value
+Type: *String*
 ***
 
 ## <u>`mousedrag()`</u>
@@ -516,9 +518,15 @@ if isReload()
 ***
 
 ## <u>`syncDirectories()`</u>
-This function uses the built in windows command `Robocopy "{}" "{}" *.* /MIR /R:1` to mirrow two directories.
+Mirrors one directory to another using Robocopy (`/MIR /R:1`), but only after verifying that both drivesare mounted and match the expected label and serial number, so the wrong drive is never mirrored over.
+
+Progress is shown in a `Notify` window. Clicking the window cancels the sync: the file currently being copied is allowed to finish (so no partial files are left behind), then the remaining files are skipped and the removal of extra files in `dest` is skipped too.
+
+Files are copied one Robocopy call at a time, so a cancel never interrupts a write. A dry run (`/L`) first collects the list of files to copy; extras in `dest` are then removed in a final pass.
+
+Because `/MIR` is used, anything in `dest` that no longer exists in `src` is deleted.
 ```c#
-syncDirectories( [dirsMap?] )
+syncDirectories( [dirsMap?, excludeDirs?] )
 ```
 #### *dirsMap*
 Type: *Map*
@@ -529,7 +537,16 @@ Type: *Map*
 {Integer} [serial] The serial number of the drive
 {String} [dirPath] The directory you wish to sync from/too
 ```
+
+#### *excludeDirs*
+Type: *Array*
+> Folders to exclude in the mirror. Names without a path match at any depth. Full paths match only that specific folder.
+
+#### Return Value
+Type: *Boolean*
+> `true` if the sync completed successfully (or there was nothing to do). `false` if either directory doesn't exist, either drive isn't mounted or fails the label/serial check, the user cancelled, or Robocopy reported an error (exit code 8 or higher, or the process failed to launch).
 ***
+
 ## <u>`timeline()`</u>
 This function is a weaker version of the [`right click premiere`](https://github.com/Tomshiii/ahk/wiki/right-click-premiere.ahk) script. Set this to a button (mouse button ideally, or something obscure like ctrl + capslock).
 ```c#
@@ -576,27 +593,6 @@ checkStuck( [{arr := ["XButton1", "XButton2", "Ctrl", "Shift"]}])
 #### *arr*
 Type: *Array*
 > An array of buttons you wish for the function to check using `keys.check()`. If nothing is passed it will default to checking `XButton1`, `XButton2`, `Ctrl` & `Shift`
-***
-
-## <u>`drawBorder()`</u>
-This function attempts to draw a border around the desired window.
->This function requires a windows version higher than `10.0.22000` (win11).  
-> This function may not toggle well in rapid succession.
-```c#
-drawBorder( [hwnd {, colour := 0xFFFFFFFF, enable := false}])
-```
-
-#### *hwnd*
-Type: *Integer*
-> The hwnd of the window you desire to adjust
-
-#### *colour*
-Type: *Hexadecimal*
-> The hex colour you wish the border to be. Formated like: `0x1195F5`
-
-#### *enable*
-Type: *Boolean*
-> Whether you wish to enable or disable the border
 ***
 
 ## <u>`generateAdobeShortcut()`</u>
