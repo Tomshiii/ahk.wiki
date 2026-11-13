@@ -55,10 +55,10 @@ ae.anchorToPosition()
 ```
 ***
 
-## <u>`ae.__remoteFunc()`</u>
+## <u>`ae.__remoteCEP()`</u>
 This function is syntatic sugar to activate a [AERemote](https://github.com/Tomshiii/PremiereRemote/tree/AE) function.
 ```c#
-ae.__remoteFunc( [whichFunc {, needResult := false, params*}] )
+ae.__remoteCEP( [whichFunc {, needResult := false, params*}] )
 ```
 #### *whichFunc*
 Type: *String*
@@ -212,9 +212,19 @@ Type: *String*
 > ### ⚠️ UIA
 Some functions within the `Prem {` class require the use of the [UIA](https://github.com/Tomshiii/ahk/wiki/UIA) and amongst those code snippets there are tonnes of instances of hardcoded values that are assummed to be in english. If your installation of windows, or any relevant programs are in another language you may encounter issues.
 
-> [!Warning]
-> ### ⚠️ `swapSequences()`
-By default this class (`prem {`) is constantly checking the user's active sequence and the previous most active sequence(s) to allow for the function `swapSequences()` to be called and have it swap between them. I have not noticed any performance penalty with this functionality but the user has the ability to disable this feature from within `settingsGUI()` in the `Editors > Premiere` menu. The total sequences to swap between can also be set within `settingsGUI()`
+> [!Important]
+> ### Requirements
+> Most functions in the `Prem {` class depend on the [PremiereRemote UXP](https://github.com/sebinside/PremiereRemote/tree/uxp) plugin. For it to function correctly you need:
+> - `Node.js` installed
+> - `Docker` installed, with the `premiereremote-uxp` container running
+> - The `PremiereRemote` UXP plugin installed and its panel **open** in Premiere (`Window > UXP Plugins > PremiereRemote`)
+> - `Core Functionality.ahk` running (it maintains the socket connection to the plugin and shares state with other scripts)
+>
+> The first time any `prem` method is called, the class checks for the above and will throw (or log an error when called from `Core Functionality.ahk`) if something is missing. The class also checks that the installed Premiere version is at least `v26.2`.
+
+> [!Note]
+> ### Functions beginning with `__`
+> Methods beginning with `__` are considered internal and aren't documented here, with the exception of `__remoteUXP()` and the `__checkPremRemote*()` helpers which are useful when writing your own functions.
 
 ***
 
@@ -237,7 +247,24 @@ Type: *Integer*
 ***
 
 ## <u>`prem.fxSearch()`</u>
-This function is to highlight the `effects` window and highlight the search box to allow manual typing.
+Highlights the search box within the desired panel and optionally sets its value. Uses UIA.
+```c#
+prem.fxSearch( [{setValue?, uiaObj?, window := "effectsWindow"}] )
+```
+#### *setValue*
+Type: *String*
+> The value you want the search field to be populated with. If you want the search field emptied you will need to set this parameter to `""`. If left unset the search field is simply focused.
+
+#### *uiaObj*
+Type: *ComObject*
+> An already set `premUIA` panel object to avoid recreating it. If not set the panel will be retrieved using `window`.
+
+#### *window*
+Type: *String*
+> The panel you wish to operate on. Only used if `uiaObj` is unset. Defaults to `effectsWindow`.
+
+#### Return Value
+Type: *Boolean*
 ***
 
 ## <u>`prem.valuehold()`</u>
@@ -260,22 +287,40 @@ Type: *Integer | false*
 > This parameter determines whether you wish to adjust the first text box, or the second. Must be set to `false` for controls that only have one text input.
 ***
 
-## <u>`prem.wheelEditPoint()`</u>
-This function allows you to move back and forth between edit points from anywhere in premiere
+## <u>`prem.manInput()`</u>
+Warps to and clicks any value in the `Effect Controls` panel so a number can be manually typed in. The function then waits (up to `8s`) for <kbd>NumpadEnter</kbd> to be pressed before confirming the value and returning the cursor to its original position.
 ```c#
-prem.wheelEditPoint( [window, direction {, keyswait := "all", checkMButton := false, activationKeys := "{Shift}{F21}{F23}"}] )
+prem.manInput( [control {, secondText := false}] )
+```
+#### *control*
+Type: *String*
+> Which control you wish to adjust. See `prem.valuehold()` for valid options. This parameter is case sensitive.
+
+#### *secondText*
+Type: *Integer | false*
+> Whether you wish to adjust the first text box, or the second. Must be set to `false` for controls that only have one text input.
+***
+
+## <u>`prem.wheelEditPoint()`</u>
+This function allows you to move back and forth between edit points from anywhere in premiere.
+
+> [!Caution]
+> Be careful that your `Shuttle Stop` hotkey doesn't have any additional shortcuts assigned with modifiers (ie. if `Shuttle Stop` is <kbd>k</kbd>, don't have anything set to <kbd>Shift + k</kbd> or <kbd>Ctrl + k</kbd>). Otherwise, if you activate this function consecutively modifiers might "leak" causing that hotkey to be activated.
+
+```c#
+prem.wheelEditPoint( [window, direction {, keyswait := 1, checkMButton := false, activationKeys := "{Shift}{F21}{F23}"}] )
 ```
 #### *window*
 Type: *String - Hotkey*
-> This parameter is the hotkey within premiere to focus the desired window.
+> This parameter is the hotkey within premiere to focus the desired window. The timeline & `Effect Controls` windows are given special handling (to work around multicam & `Effect Controls` quirks).
 
 #### *direction*
 Type: *String - Hotkey*
 > This parameter is the hotkey within premiere for the direction you want the playhead to go in relation to "edit points"
 
 #### *keyswait*
-Type: *String*
-> This parameter is the a string you wish to pass to `keys.allWait()`'s first parameter.
+Type: *Integer*
+> An integer you wish to pass to `keys.allWait()`'s first parameter. Defaults to `1`.
 
 #### *checkMButton*
 Type: *Boolean | Object*
@@ -286,17 +331,12 @@ Type: *String*
 > The keys you use to activate this function so they can be passed to `block_ext()` (otherwise you may have issues activating this hotkey consecutively)
 ***
 
-## <u>`prem.movepreview()`</u>
-This function is to adjust the framing of a video within the preview window in premiere pro. Let go of this hotkey to confirm, simply tap this hotkey to reset values.  
-This function mimics what happens either when you double click the preview window, or when you click the "motion" button in a video's "effect control" window.
-***
-
 ## <u>`prem.reset()`</u>
-This function moves the cursor to the reset button to reset the "motion" effects
+Invokes the `Reset Effect` button in the `Effect Controls` panel to reset the "motion" effects. Requires a clip to be selected.
 ***
 
 ## <u>`prem.gain()`</u>
-This function is to increase/decrease gain for the current clip. This function will check to ensure the timeline is in focus and a clip is selected.
+This function is to increase/decrease gain for the current clip. This function will check to ensure the timeline is in focus and an audio clip is selected. If the `Audio Gain` window is already open the value will simply be set within it.
 ```c#
 prem.gain( [amount {, opt := "adjust"}] )
 ```
@@ -307,19 +347,44 @@ Type: *Number*
 #### *opt*
 Type: *String*
 > Determines which radio control you wish to use to adjust the audio. Valid options are; `set`, `adjust`, `maxPeak`, `allPeak`
+
+#### Return Value
+Type: *Boolean | null*
+***
+
+## <u>`prem.numpadGain()`</u>
+> [!IMPORTANT]  
+> `PremiereRemote` is required for this function.
+
+This function once bound to <kbd>NumpadSub::</kbd>/<kbd>NumpadAdd::</kbd> allows the user to quickly adjust the gain of a selected track by simply pressing <kbd>NumpadSub</kbd>/<kbd>NumpadAdd</kbd> then their desired value followed by <kbd>NumpadEnter</kbd>. Alternatively, if the user presses <kbd>NumpadMult</kbd> after pressing the activation hotkey, the audio `level` will be changed to the desired value instead. The function can be cancelled by pressing <kbd>Escape</kbd>.
+
+> [!Note]
+> If no second input is pressed, the function will time out after `4s` and cancel.
+```c#
+prem.numpadGain( [{which := A_ThisHotkey, sendOnFail := "{" A_ThisHotkey "}"}])
+```
+#### *which*
+Type: *String*
+> Whether the user wishes to add or subtract the desired value. If the user is using either <kbd>NumpadSub</kbd>/<kbd>NumpadAdd</kbd> or <kbd>-</kbd>/<kbd>+</kbd> as the activation hotkey this value can be left blank, otherwise the user should set it as either <kbd>-</kbd>/<kbd>+</kbd>
+
+#### *sendOnFail*
+Type: *String*
+> What the function will send to `SendInput` in the event that the timeline isn't the active panel (or the user is typing).
 ***
 
 ## <u>`prem.mouseDrag()`</u>
 Press a button *(ideally a mouse button)*, this function then changes to the "hand tool" and clicks so you can drag and easily move along the timeline. This function will then make an attempt at returning the selected tool back to the original selection; if that fails it will fall back to whatever is passed into the `toolorig` parameter.
 
+If Premiere is hung/busy (ie. loading a large sequence) the function will not send anything into it. If Premiere becomes busy *during* the drag, the function waits for it to catch up before restoring the original tool.
+
 > [!Tip]
 > This function is best used bound to a mouse button (ie. <kbd>Xbutton1</kbd>/<kbd>Xbutton2</kbd>)
 
 > [!Caution]
-> This function contains `KSA` values that **need** to be set correctly. Most notibly `DragKeywait` needs to be set to the same key you use to ACTIVATE the function.
+> This function contains `KSA` values that **need** to be set correctly. Most notibly `ksa.windows.DragKeywait` needs to be set to the same key you use to ACTIVATE the function.
 
 ```c#
-prem.mousedrag( [premtool, toolorig {, timout := 10, dragWait := KSA.DragKeywait}] )
+prem.mousedrag( [premtool, toolorig {, timeout := 10, dragWait := ksa.windows.DragKeywait}] )
 ```
 #### *premtool*
 Type: *String - Hotkey*
@@ -329,23 +394,29 @@ Type: *String - Hotkey*
 Type: *String - Hotkey*
 > This parameter is the hotkey you want the script to input to bring you back to if the function fails to select it automatically.
 
-#### *timemout*
+#### *timeout*
 Type: *Integer*
 > The number of `seconds` you want the function to wait before intentionally timing out. Defaults to `10`
 
 #### *dragWait*
 Type: *String*
-> The hotkey this function will wait for release before finalising logic. Defaults to the `KSA` value `DragKeyWait`. It is not recommended to simply use `A_ThisHotkey` as quick actions can trip up ahk causing that value to get poisoned.
+> The hotkey this function will wait for release before finalising logic. Defaults to the `KSA` value `ksa.windows.DragKeywait`. It is not recommended to simply use `A_ThisHotkey` as quick actions can trip up ahk causing that value to get poisoned.
 ***
 
 ## <u>`prem.getTimeline()`</u>
 A function to retrieve the coordinates of the Premiere timeline. These coordinates are then stored within the `Prem {` class.
-> [!Warning]
-> It is important to note that this function will need to retrieve the coordinates for every instance of the class; ie. if you have two scripts that both include the `Prem {` class, they will both need to individually retrieve and store the timeline coordinates. Some of my scripts attempt to share this information with each other, but if you notice multiple scripts retrieving and storing the same information this can be expected.  
+
+When called from a script other than `Core Functionality.ahk`, the function will first attempt to load the already determined coordinates from `Core Functionality`. If they haven't been determined, they will be calculated (using UIA) and written back so other scripts can reuse them.
 ### Note: This function will evaluate the premiere timeline coordinates based off the `screen` coordmode. This cannot be changed.
 ```c#
-prem.getTimeline()
+prem.getTimeline( [{tools := true}] )
 ```
+#### *tools*
+Type: *Boolean*
+> Whether you wish to have a notification appear informing the user that the timeline values have been determined. Defaults to `true`.
+
+#### Return Value
+Type: *Boolean*
 ***
 
 ## <u>`prem.openEditingDir()`</u>
@@ -363,15 +434,15 @@ This function handles accelorating scrolling within premiere. It specifically ex
 
 > This function will attempt to only fire within the timeline.
 ```c#
-prem.accelScroll( [{altAmount := 3, scrollAmount := 5}] )
+prem.accelScroll( [{altAmount := 2, scrollAmount := 5}] )
 ```
 #### *altAmount*
 Type: *Integer*
-> The amount of accelerated scrolling you want
+> The amount of accelerated scrolling you want when <kbd>Alt</kbd> is the first activation key.
 
 #### *scrollAmount*
 Type: *Integer*
-> The amount of accelerated scrolling you want
+> The amount of accelerated scrolling you want for all other activation keys.
 ***
 
 ## <u>`prem.timelineFocusStatus()`</u>
@@ -395,65 +466,88 @@ Type: *String*
 > Which hotkey you wish to send.
 ***
 
+## <u>`prem.renderPreviewsInOut()`</u>
+This function handles rendering `Previews` between the current `In`/`Out` point. The project is saved first. This function uses `MenuSelect` (`Sequence > Render In to Out`) and as such is hard coded in english.
+```c#
+prem.renderPreviewsInOut()
+```
+#### Return Value
+Type: *Boolean*
+***
+
 ## <u>`prem.searchPlayhead()`</u>
 This function checks to see if the playhead is within the defined coordinates.
 ```c#
-prem.searchPlayhead( [coordObj {, playheadCol := this.playhead}] )
+prem.searchPlayhead( [{coordObj?, playheadCol := this.playhead}] )
 ```
 #### *coordObj*
-Type: *Integer*
-> An object containing the cursor coordinates you want pixelsearch to check
+Type: *Object*
+> An object containing the cursor coordinates you want `__getPixelRegion()` to check. This object should contain: `{x1: , y1: , x2: , y2: }`. The default to search the timeline (assuming values have been set) can be found in the example. If no object is passed, defaults to `{x1: prem.timelineXValue, y1: prem.timelineYControl-3, x2: prem.timelineXControl, y2: prem.timelineYControl-3}`
 
 #### *playheadCol*
 Type: *Hexadecimal*
-> The colour you wish pixelsearch to look for
+> The colour you wish `__getPixelRegion()` to look for. Defaults to the playhead colour of the current Premiere theme.
+
+#### Return Value
+Type: *Object | false*
+> If found, returns `{x: , y: }`. Else returns `false`.
 ***
 
 ## <u>`prem.thumbScroll()`</u>
-This function will search for the playhead and then slowly begin scrubbing forward until the hotkey is released. This function was designed to make scrubbing for thumbnail screenshots easier.
+This function will search for the playhead and then slowly begin scrubbing forward until the hotkey is released. This function was designed to make scrubbing for thumbnail screenshots easier. While held, <kbd>Shift</kbd> speeds up and <kbd>Ctrl</kbd> slows down the scrub.
 ```c#
-prem.searchPlayhead()
+prem.thumbScroll()
 ```
 ***
 
 ## <u>`prem.delayPlayback()`</u>
 If the user attempts to immediately resume playback after ripple trimming/adding transitions, etc, the playhead will sometimes either; not be placed at the beginning of the clip and will inadvertently begin playback where you might not expect it to, or will simply not resume playback if the user tries to resume playback.  
-This function attempts to delay playback immediately after any hotkeys that call `prem.delayTick()`. This function might require some adjustment from the user depending on how fast/slow their pc is.
+This function attempts to delay playback immediately after any hotkeys that call `prem.delayTick()`. This function might require some adjustment from the user depending on how fast/slow their pc is. Playback will not be started while Premiere (or `autosave.ahk`) is mid-save.
 > [!Caution]
 > - This function must be called from the key you generally use to toggle playback (default is `Space`)
 > - The user's hotkeys to call `delayTick()` & `delayPlayback()` must all be within the same script or function may not work as expected
 ```c#
-prem.delayPlayback( [{delay?, closeTrim := true}] )
+prem.delayPlayback( [{delayMS?, closeTrim := true}] )
 ```
 
 #### *delayMS* 
 Type: *Integer*
-> The delay in `ms` that you want the function to wait before attempting to resume playback. Defaults to a value set within the class.
+> The delay in `ms` that you want the function to wait before attempting to resume playback. Defaults to a value set within the class (`defaultDelay`, `400`).
 
 #### *closeTrim*
-Type: Boolean
+Type: *Boolean*
 > Determine whether to check for, and close `Trim Mode` before playback. Defaults to `true`
 ***
 
 ## <u>`prem.delayTick()`</u>
-Tracks how long it has been since the user used a given hotkey. This function is to provide proper functionality to `prem.delayPlayback()`.
+Tracks how long it has been since the user used a given hotkey. This function is to provide proper functionality to `prem.delayPlayback()`. If the user is typing, the timeline isn't focused, or a dialogue window is open, the hotkey is passed through unchanged and the function returns `false`.
 ```c#
 prem.delayTick( [{pauseFirst := true, delay := 50}] )
 ```
 
 #### *pauseFirst*
 Type: *Boolean*
-> This parameter determnines whether to stop playback before attempting to ripple trim (requires `ksa.shuttleStop` to be set correctly)
+> This parameter determnines whether to stop playback before attempting to ripple trim (requires `ksa.prem.shuttleStop` to be set correctly)
 
 #### *delay*
 Type: *Integer*
 > This parameter is how long you wish for the function to stall after halting playback before attempting to ripple trim. This is necessary as premiere can be a little slow to receive inputs so spamming them back to back may result in some inputs being missed. If `pauseFirst` is set to `false`, this parameter is irrelevant
+
+#### Return Value
+Type: *Boolean*
 
 <u>Example #1</u>
 ```ahk
 ;// if my ripple trim buttons within both Premiere and KSA are `q` and `w`
 q::
 w::prem.delayTick()
+```
+***
+
+## <u>`prem.rippleCut()`</u>
+Copies the selected content to the clipboard, then performs a ripple delete. Uses `MenuSelect` and as such is hard coded in english.
+```c#
+prem.rippleCut()
 ```
 ***
 
@@ -478,6 +572,24 @@ Type: *Boolean*
 > Informs the function whether the hotkey you're trying to send is the `zoom to fit` hotkey. This hotkey was made a global hotkey in premiere versions >=25.2 so this function has code to end logic early if the user's prem ver is higher than that
 ***
 
+## <u>`prem.moveKeyframes()`</u>
+Quickly and easily move any number of frames in the desired direction.
+```c#
+prem.moveKeyframes( [direction, frames {, windowHotkey := KSA.prem.effectControls}] )
+```
+#### *direction*
+Type: *String*
+> The direction you wish to move. Must be `left` or `right`.
+
+#### *frames*
+Type: *Integer*
+> The amount of frames you wish to move in that direction.
+
+#### *windowHotkey*
+Type: *String*
+> The hotkey you wish to send to premiere to focus your window of choice. Defaults to the `Effect Controls` window.
+***
+
 ## <u>`prem.escFxMenu()`</u>
 This function is designed to allow the user to quickly dismiss certain fx windows that otherwise require them to manually dismiss them
 ```c#
@@ -490,7 +602,7 @@ Type: *String*
 ***
 
 ## <u>`prem.dismissWarning()`</u>
-Premiere loves to spit stupid warning boxes at you, especially if it has even the smallest issue trying to playback audio. This function will detect that window and automatically click the x button to close the window.  
+Premiere loves to spit stupid warning boxes at you, especially if it has even the smallest issue trying to playback audio. This function will detect that window and automatically close it.  
 This is especially necessary when using other functions of mine like those in `Premiere_RightClick.ahk` as the error window messes with the active window and may confuse those scripts.
 ```c#
 prem.dismissWarning( [{waitWinClose := true, window := "DroverLord - Overlay Window ahk_class DroverLord - Window Class"}] )
@@ -505,7 +617,8 @@ Type: *String*
 ***
 
 ## <u>`prem.dragSourceMon()`</u>
-A function to quickly drag the audio or video track from the source monitor to the timeline. This is often easier than dealing with insert/override quirkiness.
+A function to quickly drag the audio or video track from the source monitor to the timeline. This is often easier than dealing with insert/override quirkiness. The function will only complete operation if the cursor is within the `Timeline` panel and the main Premiere window is active.
+
 ```c#
 prem.dragSourceMon( [{audVidBoth := "audio", specificFile := false, searchForFile := false}] )
 ```
@@ -514,10 +627,6 @@ prem.dragSourceMon( [{audVidBoth := "audio", specificFile := false, searchForFil
 Type: *String*
 > Determine whether you wish to drag the audio or video track. This parameter must be either `audio`, `video`, or `both`.
 
-#### *sendOnFailure*
-Type: *String*
-> Define what hotkey you want this function to send in the event that the main premiere window isn't the active window. This function will correctly handle any single key activation hotkey - if your activation is more (ie `Ctrl & F19`) you will need to instead define this parameter as `"^{F19}" etc.
-
 #### *specificFile*
 Type: *String*
 > If set the function will only activate if the desired file is open within the source monitor. Defaults to `false`. If not set to `false` a path must be provided to the file; ie. `"_Assets/01_Other/Bars and Tone - Rec 709"` you may encounter issues if you try to use `\` instead of `/`
@@ -525,6 +634,23 @@ Type: *String*
 #### *searchForFile*
 Type: *Boolean*
 > If set to `true` the function will attempt to search for the desired file, then attempt to load it into the source monitor. As you would expect if you have multiple files of the same name in your project this feature may encounter issues. Defaults to `false`
+***
+
+## <u>`prem.getSourceMonDragButtons()`</u>
+Uses UIA to determine the location of the 3 draggable buttons on the source monitor (audio only, vido only, both)
+```c#
+prem.getSourceMonDragButtons( [{UIAObj}] )
+```
+#### *UIAObj*
+Type: *ComObject*
+> The premUIA object to pass in to avoid recreating it. Will be generated if omitted.
+
+#### Return Value
+Type: *false | Object*
+> Returns `false` if; Premiere does not exist, Premiere's name could not be determined, UIA values could not be initialised or are not set, or the required group boxes in the source monitor could could not be found. else returns;
+```
+{audOnly: int, vidOnly: int, both: int, yVal: int}
+```
 ***
 
 ## <u>`prem.flattenAndColour()`</u>
@@ -571,10 +697,10 @@ Type: *Boolean*
 ***
 
 ## <u>`prem.toggleLayerButtons()`</u>
-A function to quickly toggle the state of various layer settings for the layer the cursor is within.
+A function to quickly toggle the state of various layer settings for the layer the cursor is within. Button positions are determined using UIA (so `PremiereUIA` is required). On a video track, `mute` will toggle the track's visibility (`Toggle Track Output`) and `solo` does nothing. If the desired button is partially or completely hidden by the edge of the timeline, the function will alert the user and abort.
 
 > [!Note]
-> This funtion uses offset values of the `timelineRawX` value and as such the use of `PremiereUIA` is required.
+> When toggling `source`/`target` Premiere will refuse to change the toggle if you attempt it again too quickly, so inputs are blocked for `400ms` afterwards.
 ```c#
 prem.toggleLayerButtons( [{which := "target"}] )
 ```
@@ -585,23 +711,20 @@ Type: *String*
 
 ## <u>`prem.disableDirectManip()`</u>
 Checks for and disables the `Direct Manipulation` button that appears in the bottom left of the program monitor when you select a clip  
-This button being enabled can be annoying as it will then pause playback if you click anything else in the timeline
+This button being enabled can be annoying as it will then pause playback if you click anything else in the timeline.
 ```c#
-prem.disableDirectManip( [{toggleKey := ksa.toggleCropDirectManip}] )
+prem.disableDirectManip()
 ```
-#### *toggleKey*
-Type: *String*
-> This parameter is the keyboard shortcut to send to toggle off Direct Manip. Defaults to a KSA value.
 ***
 
 ## <u>`prem.disableAllMuteSolo()`</u>
 A function to disable all muted or solo'd tracks. If `muteOrSolo` is set to `mute`, `PremiereRemote` will be used to toggle mute states, else `UIA` will be used.
 ```c#
-prem.disableAllMuteSolo( [{which := "solo"}] )
+prem.disableAllMuteSolo( [{muteOrSolo := "solo"}] )
 ```
-#### *which*
+#### *muteOrSolo*
 Type: *String*
-> Whether you wish to operate on all muted, or all solo'd tracks
+> Whether you wish to operate on all muted, or all solo'd tracks. Must be `solo` or `mute`.
 ***
 
 ## <u>`prem.soloVideo()`</u>
@@ -619,25 +742,31 @@ Type: *String*
 
 ***
 
-## <u>`prem.pseudoFS()`</u>
-A function that attempts to hide the top/bottom bars as well as the titlebar to try and retrieve some screen real estate back.
-
-> [!Warning]
-> This function will store the class values of the bars that is hiding so that the function can be recalled to unhide them. This does however mean that if the script is reloaded while they are hidden,  you will no longer be able to unhide the top/bottom bars within premiere as it will not be able to find them.
->
-> The function will still attempt to unhide the window Title bar, but to retrieve the navigation bars within Premiere, the program will need to be closed/reopened
-
-#### *justTitleBar*
-Type: *Integer*
-> Determines whether to hide **just** the window title bar, or the navigation panels as well. Defaults to `true`
-***
-
 ## <u>`prem.isEditTabActive()`</u>
 Uses `ShinsImageClass` to check the active Premiere window to see whether the `Edit` tab is currently active.
+```c#
+prem.isEditTabActive( [{title?}] )
+```
+#### *title*
+Type: *String*
+> The title of the Premiere window. Will be determined automatically if omitted.
 
 #### Return Value
 Type: *Boolean | null*
 > Returns `null` if; Premiere does not exist, Premiere's name could not be determined, or `ShinsImageClass` could not be set. Else returns `true`/`false`
+***
+
+## <u>`prem.setShinsIMG()`</u>
+Creates (or updates) the `ShinsImageScanClass` object used by the pixel based functions in this class. You generally won't need to call this yourself.
+```c#
+prem.setShinsIMG( [{title?}] )
+```
+#### *title*
+Type: *String*
+> The title of the Premiere window. Will be determined automatically if omitted.
+
+#### Return Value
+Type: *Boolean*
 ***
 
 ## <u>`prem.isPlaying()`</u>
@@ -651,7 +780,7 @@ Type: *ComObject*
 
 #### Return Value
 Type: *Boolean | null*
-> Returns `null` if; Premiere does not exist, Premiere's name could not be determined, UIA values could not be initialised or are not set, or `ShinsImageClass` could not be set. Else returns `true`/`false`
+> Returns `null` if; Premiere does not exist, Premiere's name could not be determined, UIA values could not be initialised or are not set, `ShinsImageClass` could not be set, or the `Play/Stop Toggle` button could not be found. Else returns `true`/`false`
 ***
 
 ## <u>`prem.isMultiCamActive()`</u>
@@ -667,18 +796,26 @@ Type: *ComObject*
 Type: *Boolean | null*
 > Returns `null` if; Premiere does not exist, Premiere's name could not be determined, UIA values could not be initialised or are not set. Else returns `true`/`false`
 ***
+
 ## <u>`prem.deleteEmptyTracks()`</u>
-Sends the hotkey set within `KSA` to delete all empty tracks
+Sends the hotkey set within `KSA` (`ksa.prem.deleteEmptyTracksAll`) to delete all empty tracks
 ***
 
-## <u>`prem.__remoteFunc()`</u>
-This function is syntatic sugar to activate a [PremiereRemote](https://github.com/sebinside/PremiereRemote/tree/main) function.
+## <u>`prem.__remoteUXP()`</u>
+This function is syntatic sugar to activate a [PremiereRemote](https://github.com/sebinside/PremiereRemote/tree/uxp) uxp function. If the uxp function returns a `json` object, this function will attempt to pass that back as such.
+
+Before sending, the function verifies that: Premiere is open and not busy, `Core Functionality.ahk` is running, the socket connection to the plugin is established, Docker & the `premiereremote-uxp` container are running, the plugin panel is open, the function exists in the plugin's function registry, and the passed parameters match the function's definition (names, `boolean`/`number` types, and required parameters). If any check fails, an error is logged, the user is notified, and `null` is returned.
 ```c#
-prem.__remoteFunc( [whichFunc {, runAsync := false, params*}] )
+prem.__remoteUXP( [whichFunc {, runAsync := false, params*}] )
 ```
+
+> [!Warning]
+> *If you intend on sending a parameter that contains a SPACE you need to use `%20` instead. ie; instead of `Gaussian Blur`, use `Gaussian%20Blur`*. The function will attempt to rectify this for you automatically, but relying on such could result in issues.  
+> Similarly; sending a parameter with `&` may cause issues. It is recommended to send `%26` instead. This function will attempt to rectify the issue itself but again, relying on such could result in issues.
+
 #### *whichFunc*
 Type: *String*
-> This parameter is the function you wish to call
+> This parameter is the function you wish to call. **must include the file name**, eg. `common/getActiveSequenceName`. If the file is stored in a folder, the entire path must be passed, eg. `shared/storeSequence/swapPreviousSequence`. The path is case sensitive; if it only differs by casing the user will be warned with the correct path.
 
 #### *runAsync*
 Type: *Boolean*
@@ -686,64 +823,98 @@ Type: *Boolean*
 
 #### *params*
 Type: *Varadic/String*
-> These paramaters are any additional paramaters you need to pass to your function. do **not** add the `&` that goes between paramaters, this function will add that itself
+> These paramaters are any additional paramaters you need to pass to your function, formatted as `name=value`. do **not** add the `&` that goes between paramaters, this function will add that itself.
 
 #### Return Value
-Type: *String | Boolean | null*
+Type: *String | Boolean | Object | null*
 ***
 
 ## <u>`prem.save()`</u>
-Calls a `PremiereRemote` function to directly save the current project. This function will also double check to ensure the active sequence does not change after the save attempt
+Calls a `PremiereRemote` function to directly save the current project. This function will also double check to ensure the active sequence does not change after the save attempt. Inputs are briefly blocked while the save dialogue appears.
 ```c#
-prem.save( [{andWait := true, checkSeqTime := 1000, checkAmount := 1, continueOnBusy := false}] )
+prem.save( [{andWait := true, checkSeqTime := 1000, checkAmount := 1, continueOnBusy := false, timeout := {appear: 2, close: 30}}] )
 ```
 #### *andWait*
 Type: *Boolean*
-> This parameter determines whether you wish for the function to wait for the `Save Project` window to open/close. (This is simply to get information returned to you, it should be noted that the thread will still halt until the `PremiereRemote` save function has completed). Defaults to `true`
+> This parameter determines whether you wish for the function to wait for the `Save Project` window to open/close. Defaults to `true`
 
-#### *checkSeqTime
+#### *checkSeqTime*
 Type: *Integer*
-> The value you wish the function to sleep before checking if the active sequence was changed. Defaults to `1000`
+> The value (in `ms`) you wish the function to sleep before checking if the active sequence was changed. Defaults to `1000`
 
-#### *checkAmount
+#### *checkAmount*
 Type: *Integer*
-> The amount of times you wish for the function to check (with a sleep delay of `checkSeqTime` inbetween each). Be aware that using a value higher than `1` may result in the function changing the sequence in the event that the user manually changes it after a save. Defaults to `1`
+> The amount of times you wish for the function to check (with a sleep delay of `checkSeqTime` inbetween each). Set to `0` to disable. Be aware that using a value higher than `1` may result in the function changing the sequence in the event that the user manually changes it after a save. Defaults to `1`
 
-#### *continueOnBusy
+#### *continueOnBusy*
 Type: *Boolean*
 > Determine whether to continue with a save attempt even if Premiere may be busy. Defaults to `false`
+
+#### *timeout*
+Type: *Object*
+> How long to wait for the `Save Project` window. Only used when `andWait` is `true`. Missing or invalid properties fall back to their defaults.
+> - `appear` *(Integer)* : seconds to wait for the window to appear. Defaults to `2`
+> - `close` *(Integer)* : seconds to wait for the window to close once it has appeared. Defaults to `30`
 
 #### Return Value
 Type: *Boolean | String*
 ```
-- `true`      : successful
-- `false`     : `PremiereRemote` not installed not found/save attempt failed (server not running)
-- `"timeout"` : waiting for the save project window to open/close timed out
-- `"busy"`    : another window may be open in premiere that could cause saving to fail
+- `true`             : successful
+- `false`            : `PremiereRemote` not installed/save attempt failed/Premiere not found
+- `"timeout"`        : the save project window opened but never closed
+- `"timeout_nosave"` : the save project window never opened
+- `"busy"`           : another window may be open in premiere that could cause saving to fail
 ```
 ***
 
-## <u>`prem.__checkPremRemoteDir()`</u>
-This function checks for the existence of [PremiereRemote](https://github.com/sebinside/PremiereRemote/tree/main). Can also check for the existence of a specific function within the `index.tsx` file.
+## <u>`prem.saveAndFocusTimeline()`</u>
+Saves the current project, then waits for Premiere to catch up and refocus the timeline. Premiere's performance can vary wildly so this function may need slowing down further if you notice issues. It is mostly designed for scripts where *speed* isn't super important (ie. render & replace, render previews).
 ```c#
-prem.__checkPremRemoteDir( [{checkFunc := ""}] )
+prem.saveAndFocusTimeline()
+```
+#### Return Value
+Type: *Boolean | String*
+> Returns `false` on failure, `true` on success, or `"active"` if the timeline had to be refocused.
+***
+
+## <u>`prem.getPrefPath()`</u>
+Attempts to use UXP to determine the current Premiere preference file path, before falling back to `ptf` values.
+```c#
+prem.getPrefPath()
+```
+#### Return Value
+Type: *String | false*
+***
+
+## <u>`prem.__checkPremRemoteDir()`</u>
+This function checks that [PremiereRemote UXP](https://github.com/sebinside/PremiereRemote/tree/uxp) is installed (plugin directory, registry file, `Docker` and extension version). Can also check for the existence of a specific function in the plugin.
+```c#
+prem.__checkPremRemoteDir( [{checkFunc := "", alerts := true}] )
 ```
 #### *checkFunc*
 Type: *String*
-> This parameter allows the user to also check for a specific function within the `index.tsx` file.
+> This parameter allows the user to also check for a specific function. Passed as `file/func`.
+
+#### *alerts*
+Type: *Boolean*
+> Determines whether `Notify` alerts will appear for certain failures.
 
 #### Return Value
 Type: *Boolean*
 ***
 
 ## <u>`prem.__checkPremRemoteFunc()`</u>
-This function checks the [PremiereRemote](https://github.com/sebinside/PremiereRemote/tree/main) `index` file for the desired function.
+This function checks the plugin's function registry for the desired function(s). It also checks that Premiere is responsive and that the PremiereRemote UXP panel is open.
 ```c#
-prem.__checkPremRemoteFunc( [checkFunc] )
+prem.__checkPremRemoteFunc( [checkFunc {, alerts := true}] )
 ```
 #### *checkFunc*
-Type: *String*
-> This parameter is the function name you wish to search for. ie `projPath`.
+Type: *String | Array*
+> The `file/func` you wish to search for, ie. `custom/addMatchedAdjustmentLayer`. May also be an array containing any mix of `file/func` strings and `{file: "custom", funcs: ["a", "b"]}` objects. All functions must exist for the function to return `true`.
+
+#### *alerts*
+Type: *Boolean*
+> Determines whether `Notify` alerts will appear for certain failures.
 
 #### Return Value
 Type: *Boolean*
@@ -782,6 +953,7 @@ prem.changeDupeFrameMarkers()
 
 ## <u>`prem.toggleEnabled()`</u>
 A function to toggle the `enabled`/`disabled` state of a clip on the desired layer. This function will by default operate on either the `audio`/`video` tracks depending on whether the cursor is above or below the middle dividing line, but one or the other can also be manually selected.
+
 > [!Important]
 > If you want this function to work at full speed you **CANNOT** place it under a `#HotIf`. If you do, any subsequent activations of the function will act as individual activations and the `inputhook` simply will not do its job. I don't know why, it hurts my brain. You also **CANNOT** activate this function with a <kbd><!</kbd> you **MUST** simply use <kbd>!</kbd>. ahk is weird.
 > Misplacing these activation keys may result in slow performance with this function due to autohotkey
@@ -807,7 +979,7 @@ prem.toggleEnabled( [{track := A_ThisHotkey, audOrVid := false, offset := 0, all
 ```
 #### *track*
 Type: *Integer*
-> The track you wish to operate on. If this parameter is not just an `integer` it will attempt to do a rudimentary check on the activation hotkey, expecting a number to be the final activation key in the chain.
+> The track you wish to operate on. If this parameter is not just an `integer` it will attempt to do a rudimentary check on the activation hotkey, expecting a number to be the final activation key in the chain. While the function is waiting, further number keys can be pressed to toggle additional tracks.
 
 #### *audOrVid*
 Type: *String*
@@ -822,44 +994,31 @@ Type: *Boolean | String*
 > This value may be `true`, `false` OR `"all"`. Setting this value to `true` will toggle the status of every track *except* the desired track. Leaving this value as `false` will only toggle the desired track(s). Setting this value to `"all"` will toggle all tracks beyond the user's `offset`. Defaults to `false`.
 
 #### *ignore*
-Type: *Integer*
+Type: *Integer | String*
 > This parameter will determine if `allExcept - "all"` or `allExcept - true` will ignore any tracks. If provided with an `integer` (1->9), any tracks greater than that value (plus your offset) will be ignored. eg. if `offset` is set to `1` and `ignore` is set to `8` tracks `9` and beyond will be ignored. Alternatively, this parameter can be set to `settings` and then the value store in `settings.ini - toggleEnabled_ignore` will be used instead. This value can be adjusted within `settingsGUI()`
 ***
 
 ## <u>`prem.swapPreviousSequence()`</u>
 Swaps to the previous sequence the user had open.
 ```c#
-prem.swapPreviousSequence()
+prem.swapPreviousSequence( [{count?}] )
 ```
+#### *count*
+Type: *Integer*
+> How many sequences you wish to toggle between. If left unset will toggle between the last `10`.
+
 > [!Caution]
-> Requires the use of the internal function `__setCurrSeq()` which requires the use of [`PremiereRemote`](https://github.com/Tomshiii/ahk/wiki/PremiereRemote)
+> Requires the use of `PremiereRemote`
 ***
 
 ## <u>`prem.closeActiveSequence()`</u>
 A function to close the currently active sequence within premiere. This function **requires** `PremiereRemote`
 ```c#
-prem.closeActiveSequence()
+prem.closeActiveSequence( [{allExcept := false}] )
 ```
-***
-
-## <u>`prem.numpadGain()`</u>
-> [!IMPORTANT]  
-> `PremiereRemote` is required for this function.
-
-This function once bound to <kbd>NumpadMult::</kbd>/<kbd>NumpadAdd::</kbd> allows the user to quickly adjust the gain of a selected track by simply pressing <kbd>NumpadSub</kbd>/<kbd>NumpadAdd</kbd> then their desired value followed by <kbd>NumpadEnter</kbd>. Alternatively, if the user presses <kbd>NumpadMult</kbd> after pressing the activation hotkey, the audio `level` will be changed to the desired value instead.
-
-> [!Note]
->  If no second input is pressed, the function will continue after `4s`
-```c#
-prem.numpadGain( [{which := A_ThisHotkey, sendOnFail := "{" A_ThisHotkey "}"}])
-```
-#### *which*
-Type: *String*
-> Whether the user wishes to add or subtract the desired value. If the user is using either <kbd>NumpadSub</kbd>/<kbd>NumpadAdd</kbd> or <kbd>-</kbd>/<kbd>+</kbd> as the activation hotkey this value can be left blank, otherwise the user should set it as either <kbd>-</kbd>/<kbd>+</kbd>
-
-#### *sendOnFail*
-Type: *String*
-> What the function will send to `SendInput` in the event that the timeline isn't the active panel.
+#### *allExcept*
+Type: *Boolean*
+> If `true`, all sequences *except* the currently active sequence will be closed instead. Defaults to `false`.
 ***
 
 ## <u>`prem.toggleLinearColour()`</u>
@@ -872,11 +1031,32 @@ Type: *Boolean*
 > Determines whether `Maximum Render Quality` will be enabled when `Linear Color` is set to `true`. Note: this function is not tracking the previous setting and will not return it if you toggle `Linear Color` again
 ***
 
-## <u>`prem.renderPreviewsInOut()`</u>
-This function handles rendering `Previews` between the current `In`/`Out` point. This function *requires* `PremiereRemote`.
+## <u>`prem.renderProjectSelection()`</u>
+Handles rendering the selected sequence (in the `Project` window) within Premiere (not AME). This function is mostly expecting my project folder structure, or more accurately, expects that the current project file is within a subfolder, and that the root folder of your project is one folder back in the tree. The project is saved before and after rendering.
+
+> [!Note]
+> Due to technical limitations, this function will currently only properly index filenames (& import after rendering) for certain `h264`/`mov` files.
+
+> [!Note]
+> Due to issues with Premiere, this function may just inadvertently fail to import files and cause the UI to no longer be able to import anything or save.
+
 ```c#
-prem.renderPreviewsInOut()
+prem.renderProjectSelection( [outputPath, presetName {, addToProj := true}] )
 ```
+#### *outputPath*
+Type: *String*
+> The output folder, relative to the root folder of the project. eg. if my project file is in `W:\work\airbnb\_project files` and I pass `timeline renders`, the file will be rendered to `W:\work\airbnb\timeline renders\`.
+
+#### *presetName*
+Type: *String*
+> The name of a preset file contained within `..\Backups\Adobe Backups\Media Encoder\Presets` (with or without the `.epr` extension). A custom path cannot be given, it must be within that folder.
+
+#### *addToProj*
+Type: *Boolean*
+> Whether you wish for the resulting file to be imported into the current project (in the same bin) after rendering. Defaults to `true`.
+
+#### Return Value
+Type: *Boolean*
 ***
 
 ## <u>`prem.setRnderRplcPreset()`</u>
@@ -907,6 +1087,7 @@ Type: *String*
 ```
 
 #### *dropSource*
+Type: *String*
 > The selection you wish to use in the `Source` dropdown list. Defaults to `Sequence`. Parameter must be one of the following (and is case sensitive);
 ```
 "Sequence"
@@ -934,6 +1115,10 @@ Type: *UIA.IUIAutomationElement*
 #### *AdobeEl*
 Type: *UIA.IUIAutomationElement*
 > Pass back the UIA element for reuse
+
+#### Return Value
+Type: *Boolean*
+> The function will throw a `PropertyError` if an incorrect `dropPreset`/`dropSource`/`dropFormat` value is passed.
 ***
 
 ## <u>`prem.setRnderRplcPath()`</u>
@@ -943,7 +1128,7 @@ prem.setRnderRplcPath( [path {, timeout :=3, UIAObj?, &AdobeEl?}] )
 ```
 #### *path*
 Type: *String*
-> The desired path you wish to use as the output location. (can also be set to `Next to Original Media`).
+> The desired path you wish to use as the output location. Can also be set to `Next to Original Media`, or `timeline renders` (which resolves to a `timeline renders` folder one level above the current project file).
 
 #### *timeout*
 Type: *Integer*
@@ -964,7 +1149,7 @@ Type: *Boolean*
 ## <u>`prem.setRnderRplcCheckBoxes()`</u>
 Sets the checkboxes in the `Render and Replace` window.
 ```c#
-prem.setRnderRplcCheckBoxes( [{UIAObj?, &AdobeEl?, handles := 30, includeEffects := true}] )
+prem.setRnderRplcCheckBoxes( [{UIAObj?, &AdobeEl?, handles?, includeEffects := true}] )
 ```
 #### *UIAObj*
 Type: *UIA.IUIAutomationElement*
@@ -988,8 +1173,9 @@ Type: *Boolean*
 
 ## <u>`prem.renderAndReplace()`</u>
 This function is (for the most part) designed to be activated from a streamdeck but should still work separately. It handles going through the `render and replace` process for the selected clip(s). If the selected clip is a video it will also automate the `Render and Replace` window, including setting the desired output path. The function will not return (on success) until the clip has finished rendering.
+
 ```c#
-prem.renderAndReplace( [changeLabel, labelHotkey, dropPreset, dropSource, dropFormat, path {, timout := 3, handles?, includeEffects := true}] )
+prem.renderAndReplace( [changeLabel, labelHotkey, dropPreset, dropSource, dropFormat, path {, timeout := 3, handles?, includeEffects := true}] )
 ```
 #### *changeLabel*
 Type: *String/Boolean*
@@ -1025,7 +1211,7 @@ Type: *Integer | false*
 
 #### *includeEffects*
 Type: *Boolean*
-> The parameter that will be passed to `prem.setRnderRplcCheckBoxes()` and is the desired path you wish to use as the output location. (can also be set to `Next to Original Media`)
+> The parameter that will be passed to `prem.setRnderRplcCheckBoxes()`. Determines the state of the `Include Video Effects` checkbox.
 
 #### Return Value
 Type: *Boolean*
@@ -1042,7 +1228,7 @@ prem.goToLastProjPanelItem()
 ## <u>`prem.setBlendMode()`</u>
 Set the blend mode of the currently selected clip.
 ```c#
-setBlendMode( [blendModeString] )
+prem.setBlendMode( [blendModeString] )
 ```
 #### *blendModeString*
 Type: *String*
@@ -1071,7 +1257,23 @@ Type: *Integer*
 
 #### *saveToFile*
 Type: *Boolean*
-> Determines whether you wish to use `Core Functionality` or write to disk to maintain saves between reloads
+> Determines whether you wish to use `Core Functionality` or write to disk (`Backups\Adobe Backups\Premiere\PremiereRemote\slots`) to maintain saves between reloads
+***
+
+## <u>`prem.syncClipChannels()`</u>
+Uses UIA to toggle between audio channels in the `Modify Clip` window. The goal is to make the `L`/`R` channels sit on the same index. If `R` doesn't match `L`, `R` is set to `L`'s index, otherwise both are stepped forward (or back) and wrap around. The `OK` button is invoked afterwards. This function is designed for my own workflow and is not overly sophisticated.
+
+> [!Note]
+> The `Modify Clip` window must be open with the `Audio Channels` tab active.
+```c#
+prem.syncClipChannels( [{reverse := false}] )
+```
+#### *reverse*
+Type: *Boolean*
+> Whether the index will be pushed forwards or backwards.
+
+#### Return Value
+Type: *Boolean | null*
 ***
 
 ## <u>`prem.isTrimModeActive()`</u>
@@ -1117,15 +1319,16 @@ Type: *VarRef*
 #### Return Value
 Type: *null | Boolean*
 ***
+
 ## <u>`prem.startPlayback()`</u>
-Uses the user's `KSA.playStop` hotkey to start playback.
+Uses the user's `ksa.prem.playStop` hotkey to start playback. Does nothing if playback is already occurring or Premiere is mid-save.
 ```c#
 prem.startPlayback()
 ```
 ***
 
 ## <u>`prem.stopPlayback()`</u>
-Uses the user's `KSA.shuttlestop` hotkey to stop playback.
+Uses the user's `ksa.prem.shuttleStop` hotkey to stop playback. Does nothing if Premiere is mid-save.
 ```c#
 prem.stopPlayback( [{checkIsPlaying := false}])
 ```
@@ -1134,25 +1337,8 @@ Type: *Boolean*
 > Determines whether the function will actively check if something is playing before issuing a command to stop playback. Defaults to `false`.
 ***
 
-## <u>`prem.getSourceMonDragButtons()`</u>
-Uses UIA to determine the location of the 3 draggable buttons on the source monitor (audio only, vido only, both)
-```c#
-prem.getSourceMonDragButtons( [{UIAObj}] )
-```
-#### *UIAObj*
-Type: *ComObject*
-> The premUIA object to pass in to avoid recreating it. Will be generated if omitted.
-
-#### Return Value
-Type: *false | Object*
-> Returns `false` if; Premiere does not exist, Premiere's name could not be determined, UIA values could not be initialised or are not set, or the required group boxes in the source monitor could could not be found. else returns;
-```
-{audOnly: int, vidOnly: int, both: int, yVal: int}
-```
-***
-
 ## <u>`prem.determineLockedTracks()`</u>
-Uses UIA to determine any video/audio tracks that are locked. Will encounter issues if some layers are not currently visible as they no longer exist within the UIA tree.
+Determines any video/audio tracks that are locked. If the user is using Premiere `v27.1` or greater, the API will be used to determine all locked tracks (*this is being added in the beta and may not work until fully implemented into the API*). Otherwise UIA is used, which will encounter issues if some layers are not currently visible as they no longer exist within the UIA tree.
 
 ```c#
 prem.determineLockedTracks( [{UIAObj}] )
@@ -1166,9 +1352,9 @@ Type: *false | Object*
 > returns `false` if `premUIA` object isn't set or if it fails to retrieve the audio layer index, else returns;
 ```
 {video: {total: int, locked: array, notVisible: boolean}, audio: {total: int, locked: array, notVisible: boolean}}
-;// total: total tracks checked
+;// total: total tracks checked (api method: total tracks in the sequence)
 ;// locked: an array of track indexes that were locked
-;// notVisible: whether the function determined that some tracks were not visible and could not be checked - if this is `true` you may encounter issues with further logic ie. if a user is scrolled up and track 1 != V1/A1 etc
+;// notVisible: whether the function determined that some tracks were not visible and could not be checked - if this is `true` you may encounter issues with further logic ie. if a user is scrolled up and track 1 != V1/A1 etc (api method: will always return `0`)
 ```
 > [!Caution]
 > This function returns a `0` indexed array of locked layers. This is to line up with how tracks are generally indexed within the Premiere api
@@ -1185,9 +1371,9 @@ prem.selectTool( [{tool := "selectionTool", selectMethod := "uia", focusTimeline
 ```
 #### *tool*
 Type: *String*
-> This parameter is the name of the tool. Must correspond to a tool set within `Premiere_UIA.ahk` (or the tool name as reported by UIA as long as `uiaOrPrem` is set to `"prem"`) or the function will throw.
+> This parameter is the name of the tool. Must correspond to a tool set within `Premiere_UIA.ahk` (or the tool name as reported by UIA as long as `selectMethod` is set to `"prem"`).
 
-#### *uiaOrPrem*
+#### *selectMethod*
 Type: *String*
 > Determines the method for reselecting the tool.
 ```
@@ -1198,7 +1384,7 @@ Type: *String*
 
 #### *focusTimeline*
 Type: *Boolean*
-> Determines whether the function will attempt to focus the timeline after the desired tool has been selected. This will do nothing if `tool` is `hotkey` and it succeeds.
+> Determines whether the function will attempt to focus the timeline after the desired tool has been selected. This will do nothing if `selectMethod` is `hotkey` and it succeeds.
 
 #### Return Value
 Type: *Boolean | null*
@@ -1231,6 +1417,7 @@ Type: *ComObject*
 
 #### Return Value
 Type: *null | Boolean*
+> returns `null` when; Premiere window cannot be determined, Premiere window is not active, or UIA object is unable to be set, else returns `true`/`false`
 ***
 
 ## <u>`prem.getSelectedTool()`</u>
@@ -1254,8 +1441,9 @@ Type: *Boolean*
 Type: *null | false | string*
 > returns `null` when; Premiere window cannot be determined, Premiere window is not active, or UIA object is unable to be set, else returns `false` or the selected tool
 ***
+
 ## <u>`prem.getPlayheadPosition()`</u>
-Returns the current timecode that the playhead is parked. Will use either `UIA` or `CEP` to retrieve.
+Returns the current timecode that the playhead is parked. Will use either `UIA` or `PremiereRemote` to retrieve.
 ```c#
 prem.getPlayheadPosition( [{useRemote := false}] )
 ```
@@ -1264,7 +1452,7 @@ Type: *Boolean*
 > Determines whether to use PremiereRemote or UIA to retrieve the information
 
 #### Return Value
-Type: *String*
+Type: *String | null*
 > A timecode formatted string; eg. `00;00;00;00`
 ***
 
@@ -1281,6 +1469,8 @@ A collection of functions used in combination with the `Excalibur` extension for
 
 ## <u>`Excalibur.lockTracks()`</u>
 A function to help quickly and easily lock/unlock multiple audio/video tracks.
+
+> #### This function requires the premiere plugin `Excalibur` to be installed and for `KSA.excalibur.LockVid`/`KSA.excalibur.LockAud` to be correctly set.
 ```c#
 prem.Excalibur.lockTracks( [{which := "Video"}] )
 ```
