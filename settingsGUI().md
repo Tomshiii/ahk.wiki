@@ -106,7 +106,7 @@ These GUIs are where the user can set some preferences for adobe specific settin
 Amongst these GUIs `Premiere` has a few additional settings.
 
 - [ ] \> ***Theme Default***
-This setting determines what theme a few functions assume the user is using if the user is using a version of `Premiere` below `v25.0`. For versions greater that `v25.0` the `prem {` class will use the user's Premiere Preferences file to automatically determine their set theme.
+This setting determines what theme a few functions assume the user is using when it cannot be determined programmatically.
 
 - [ ] \> ***Use `prem.swapSequences()`***
 This checkbox will determine whether the `prem {` class will track the user's currently/previously active sequences to allow for `prem.swapSewuences()` to be called to swap between them.  
