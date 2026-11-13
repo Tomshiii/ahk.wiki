@@ -17,7 +17,10 @@ Type: *String*
 ***
 
 ## <u>`Unread()`</u>
-This function will search for and automatically click on either unread servers or unread channels depending on which string you feed into the function.
+This function will search for and automatically click on either unread servers or unread channels depending on parameter `which`. As this function currently relies of a `PixelSearch` to find unread message indicators, it may not function as intended in different themes.
+
+> [!Warning]
+> As this function is reliant on `UIA` and discord is constantly updating their `UIA` tree, this function may be prone to randomly breaking.
 ```c#
 discord.Unread( [which := "servers"] )
 ```
