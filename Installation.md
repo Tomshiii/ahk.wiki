@@ -4,19 +4,17 @@
 > [!Caution]
 > `nodejs`, `docker` & `PremiereRemote` are **requirements** for my repo's functionality. `nodejs` & `PremiereRemote` will attempt to be installed alongside the repo, the user is expected to install `docker` on their own.
 
-- Download and install [AHK v2.0](https://www.autohotkey.com/v2/).
-- Download and install [docker](https://www.docker.com/products/docker-desktop/)
-- Download and install the [latest release](https://github.com/Tomshiii/ahk/releases)
-- Download and install either;
-   - [Notepad++](https://notepad-plus-plus.org/downloads/)
-     - Then download and install the [ahk language for notepad++](https://www.autohotkey.com/boards/viewtopic.php?t=50)
-   - [VSCode](https://code.visualstudio.com/)
-     - Then install the AHK extension by `thqby` within the program for a more complete package.
-
-## <u>Installation</u>
-Once you've followed the steps above, simply run the release `.exe` and follow the onscreen instructions.  
+1. Download and install [AHK v2.0](https://www.autohotkey.com/v2/).
+2. Download and install [docker](https://www.docker.com/products/docker-desktop/)
+3. Download and install the [latest release](https://github.com/Tomshiii/ahk/releases)
 > [!Warning]
 > Please wait patiently, the extraction process may take a moment as it extracts the release.
+
+#### <ins>Then to make changes and create your own scripts</ins>
+4. Download and install either;
+   - [VSCode](https://code.visualstudio.com/)
+     - Install the `AutoHotkey v2 Language Support` extension by `thqby` for syntax highlighting.
+     - Then, to get proper syntax highlighting for my `null` object, go to the directory you installed my repo, then run; `..\Backups\VSCode\null stuff\installNull.ahk`
 
 > [!tip]
 > If you're a little unsure about running the install `.exe` (as you should be!) feel free to take a look at [`generateUpdate.ahk`](https://github.com/Tomshiii/ahk/blob/main/Support%20Files/Release%20Assets/generateUpdate.ahk) - this is the script I use to generate each release!  
