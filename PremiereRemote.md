@@ -17,38 +17,41 @@ As I have made some modifications to the files used by Premiere remote, it is re
 Then as long as you have the PremiereRemote extension window open within Premiere, you're set!
 
 > [!Note]
-> If you ever change any of the custom code found in the `A_AppData \Adobe\CEP\extensions\PremiereRemote\host\src\` folder, you will need to run `..\Streamdeck AHK\PremiereRemote\resetNPM.ahk` and then close/reopen the PremiereRemote extension window within Premiere for changes to take effect.  
+> If you ever change any of the custom code found in the `A_AppData \Roaming\Adobe\UXP\Plugins\External\PremiereRemote-uxp\client\src\actions\` folder, you will need to run `..\Backups\Adobe Backups\Premiere\PremiereRemote\uxp\replaceAndReset.ahk` and then close/reopen the PremiereRemote extension window within Premiere for changes to take effect.  
 > All information regarding this is detailed on the `PremiereRemote` github page
 
-The custom code I use for this repo is kept in the `..\Backups\Adobe Backups\Premiere\PremiereRemote\` folders.
-> [!Warning]
-> It should be noted however that changing the files in the above directory will yield no effect, they must be adjusted in the `A_AppData \Adobe\CEP\extensions\PremiereRemote\host\src\` folder, then the `resetNPM.ahk` script must be run and `PremiereRemote` panel must be reopened.
+The custom code I use for this repo is kept in the `..\Backups\Adobe Backups\Premiere\PremiereRemote\UXP\` folders.
 
 ### Using Custom Code
-Any of our custom functions in the `index.tsx` file can then be called using either the basic `Run()` function, my `cmd.Run()`/`cmd.Result()` function or my custom `prem.__remoteFunc()` function.  
+Any of our custom functions can then be called using either the basic `Run()` function, my `cmd.httpGet()` function or my custom `prem.__remoteUXP()` function.  
 Example:
 ```ts
-// index.tsx
-saveProj: function () {
-    app.project.save();
+// custom.ts
+
+/**
+ * saves the current project
+ * @returns {boolean}
+ */
+export async function save(): Promise<Boolean> {
+    const project = await ppro.Project.getActiveProject();
+    if (!project) return false;
+
+    return !!project.save();
 }
 ```
 
 ```ahk
 ;// directly call function
-Run('curl "http://localhost:8081/saveProj?"',, "Hide")
+Run('curl "http://localhost:42401/custom/save"',, "Hide")
 
 ;// call using my function
-prem.__remoteFunc("saveProj")
+prem.__remoteUXP("custom/save")
 
 ;// an example with a return value
-entirePath := prem.__remoteFunc("projPath", true)
+entirePath := prem.__remoteUXP("properties/getProjPath")
 
 ;// an example with variables
-prem.__remoteFunc("setZoomOfCurrentClip",, "zoomLevel=" String(scale), "xPos=" String(x), "yPos=" String(y), "anchorX=" String(anchorX), "anchorY=" String(anchorY))
-
-;// an example with a space in the variable
-prem.__remoteFunc('applyEffectOnAllSelectedClips',, "effect=Lumetri%20Color")
+prem.__remoteUXP("custom/movePlayheadFrames",, "frames=5" )
 ```
 > [!Caution]
 > If you intend on sending a parameter that contains a <kbd>Space</kbd> it is recommended to use `%20` instead. ie; instead of `Gaussian Blur`, use `Gaussian%20Blur`. The function will attempt to handle this for you but it's best to handle this yourself to ensure no issues occur.
