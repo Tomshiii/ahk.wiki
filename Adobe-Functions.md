@@ -743,17 +743,17 @@ Type: *String*
 ***
 
 ## <u>`prem.isEditTabActive()`</u>
-Uses `ShinsImageClass` to check the active Premiere window to see whether the `Edit` tab is currently active.
+Uses `UIA` to check the active Premiere window to see whether the `Edit` tab is currently active.
 ```c#
-prem.isEditTabActive( [{title?}] )
+prem.isEditTabActive( [{uiaObj?}] )
 ```
-#### *title*
-Type: *String*
-> The title of the Premiere window. Will be determined automatically if omitted.
+#### *uiaObj*
+Type: *ComObj*
+> Paramater to pass in an already set prem UIA object. If not set `initialise()` will be called.
 
 #### Return Value
 Type: *Boolean | null*
-> Returns `null` if; Premiere does not exist, Premiere's name could not be determined, or `ShinsImageClass` could not be set. Else returns `true`/`false`
+> Returns `null` if; Premiere does not exist, or attempting to find the `homeTab`/`Edit` element fails. Else returns `true`
 ***
 
 ## <u>`prem.setShinsIMG()`</u>
