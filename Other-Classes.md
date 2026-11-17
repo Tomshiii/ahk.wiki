@@ -127,8 +127,8 @@ A function to store all current coordmode settings into an object.
 ## <u>`coord.screenToClient()`/`coord.clientToScreen()`</u>
 Converts screen coordinates.
 ```c#
-coord.screenToClient(x, y, hwnd {, scale := "", &localX?, &localY?})
-coord.clientToScreen(x, y, hwnd {, scale := "", &localX?, &localY?})
+coord.screenToClient(x, y, hwnd {, scale := 1, &localX?, &localY?})
+coord.clientToScreen(x, y, hwnd {, scale := 1, &localX?, &localY?})
 ```
 #### *x*
 Type: *Integer*
