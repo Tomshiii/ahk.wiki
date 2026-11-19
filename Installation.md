@@ -8,7 +8,8 @@
 2. Download and install [docker](https://www.docker.com/products/docker-desktop/)
 3. Download and install the [latest release](https://github.com/Tomshiii/ahk/releases)
 > [!Warning]
-> Please wait patiently, the extraction process may take a moment as it extracts the release.
+> - The installation process for `PremiereRemote` will require some elevation prompts to be accepted from the user. You can check the code for `update_PremiereRemoteUXP.ahk`<sup>[[1]](<https://github.com/Tomshiii/ahk/blob/main/Backups/Adobe%20Backups/Premiere/PremiereRemote/uxp/build/update_PremiereRemoteUXP.ahk>)</sup>, `install_PremiereRemoteUXP.ahk`<sup>[[1]](<https://github.com/Tomshiii/ahk/blob/main/Backups/Adobe%20Backups/Premiere/PremiereRemote/uxp/build/install_PremiereRemoteUXP.ahk>)</sup>, and `uninstall_PremiereRemoteUXP.ahk`<sup>[[1]](<https://github.com/Tomshiii/ahk/blob/main/Backups/Adobe%20Backups/Premiere/PremiereRemote/uxp/build/uninstall_PremiereRemoteUXP.ahk>)</sup> to see what's causing these prompts
+> - Please wait patiently, the extraction process may take a moment as it extracts the release.
 
 #### <ins>Then to make changes and create your own scripts</ins>
 4. Download and install either;
