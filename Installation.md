@@ -9,7 +9,7 @@
 3. Download and install the [latest release](https://github.com/Tomshiii/ahk/releases)
 > [!Warning]
 > - The installation process for `PremiereRemote` will require some elevation prompts to be accepted from the user. You can check the code for `update_PremiereRemoteUXP.ahk`<sup>[[1]](<https://github.com/Tomshiii/ahk/blob/main/Backups/Adobe%20Backups/Premiere/PremiereRemote/uxp/build/update_PremiereRemoteUXP.ahk>)</sup>, `install_PremiereRemoteUXP.ahk`<sup>[[1]](<https://github.com/Tomshiii/ahk/blob/main/Backups/Adobe%20Backups/Premiere/PremiereRemote/uxp/build/install_PremiereRemoteUXP.ahk>)</sup>, and `uninstall_PremiereRemoteUXP.ahk`<sup>[[1]](<https://github.com/Tomshiii/ahk/blob/main/Backups/Adobe%20Backups/Premiere/PremiereRemote/uxp/build/uninstall_PremiereRemoteUXP.ahk>)</sup> to see what's causing these prompts
-> - Please wait patiently, the extraction process may take a moment as it extracts the release.
+> - Please wait patiently during installation, the extraction process may take a moment as it extracts the release, especially on weaker hardware.
 
 #### <ins>Then to make changes and create your own scripts</ins>
 4. Download and install either;
