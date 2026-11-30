@@ -30,3 +30,11 @@ Type: *String*
 Type: *Boolean*
 > Determines whether `reply` will also enable the `Also send to...` checkbox when replying in a thread. Defaults to `false`
 ***
+
+## <u>`Slack.exitThread()`</u>
+Closes the current thread if the user is within one, or cancels the current action (ie. editing a message), else does nothing.
+```c#
+Slack.exitThread()
+```
+#### Return Value
+Type: *Boolean*
