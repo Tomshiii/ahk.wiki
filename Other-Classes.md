@@ -30,6 +30,7 @@ Within the `%AppData%\tomshi\lib\Classes\` directory is a whole bunch of individ
 * [docker](#class-docker-)
 * [notifyExt](#class-notifyExt-)
 * [topBorder](#class-topBorder-)
+* [USB](#class-USB-)
 ***
 
 # <u>`class tool {`</u>
@@ -546,6 +547,25 @@ Type: *String*
 ### Return Value
 Type: *Boolean*
 > Returns `true` if the window became responsive. Returns `false` if the function gave up (the window doesn't exist, `maxWait` passed, or `keyName` was released).
+***
+
+## <u>`WinGet.isBluetoothConnected()`</u>
+Determines if a bluetooth device is currently connected. This function uses `PowerShell` to read the `DEVPKEY_Device_IsConnected` property of any bluetooth device whose name matches.
+
+> [!Note]
+> Calling `PowerShell` is slow (roughly `0.5-1s` per call). If you wish to poll for connection changes, keep your timer interval reasonable.
+```c#
+winget.isBluetoothConnected( [deviceName] )
+```
+#### *deviceName*
+Type: *String*
+> The name (or part of the name) of the bluetooth device. The match is a wildcard match on `FriendlyName`, so `"WH-1000"` will match `"WH-1000XM4"`. To find the exact names, run `Get-PnpDevice -Class Bluetooth | Select FriendlyName` in PowerShell.
+
+> A single device can be listed multiple times (the device itself plus services such as `A2DP`/`HFP`). The function returns `true` if **any** matching entry is connected.
+
+### Return Value
+Type: *Boolean*
+> Returns `true` if a matching device is connected, otherwise `false`.
 ***
 
 # <u>`class winExt {`</u>
@@ -2551,4 +2571,50 @@ topBorder.draw(WinExist("A"), true)           ;// orange border on the active wi
 topBorder.draw(WinExist("A"), true, 0x00FF00) ;// green border
 topBorder.draw(WinExist("A"), false)          ;// remove the border
 ```
+***
+
+# <u>`class USB {`</u>
+A collection of functions to interact with, and retrieve information from, USB devices.
+
+> [!Tip]
+> Most USB devices show up with generic names (eg. `USB Input Device`). To find the `VID`/`PID` of a device, use `USB.pollChanges()` and plug/unplug the device.
+>
+> A single physical device usually appears as multiple entries (a parent `USB Composite Device` plus a child `&MI_xx` entry for each interface). They all share the same `VID`/`PID`.
+
+## <u>`isUSBConnected()`</u>
+Determines if a USB device with the given `VID`/`PID` is connected. Only entries with a `Status` of `OK` are counted, which avoids false positives from previously connected devices.
+```c#
+USB.isUSBConnected( [vidPid] )
+```
+#### *vidPid*
+Type: *String*
+> The `VID`/`PID` of the desired device, eg. `"VID_046D&PID_C52B"`.
+
+### Return Value
+Type: *Boolean*
+
+> [!Note]
+> A wireless mouse/keyboard that uses a USB receiver will show as connected whenever the receiver is plugged in, even if the device itself is switched off.
+***
+
+## <u>`getUSB()`</u>
+Retrieves all currently connected USB devices.
+```c#
+USB.getUSB()
+```
+
+### Return Value
+Type: *Map*
+> A map of `DeviceID => Name` for every connected USB device.
+***
+
+## <u>`pollChanges()`</u>
+Stores the current USB devices, prompts the user to plug/unplug a device, then returns the difference. Useful for finding the `VID`/`PID` of a device that only shows a generic name.
+```c#
+USB.pollChanges()
+```
+
+### Return Value
+Type: *String*
+> A string with a line for every difference found, in the format `ADDED: name | deviceID` or `REMOVED: name | deviceID`. Returns an empty string if nothing changed.
 ***
