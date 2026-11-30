@@ -409,11 +409,15 @@ A function to retrieve the coordinates of the Premiere timeline. These coordinat
 When called from a script other than `Core Functionality.ahk`, the function will first attempt to load the already determined coordinates from `Core Functionality`. If they haven't been determined, they will be calculated (using UIA) and written back so other scripts can reuse them.
 ### Note: This function will evaluate the premiere timeline coordinates based off the `screen` coordmode. This cannot be changed.
 ```c#
-prem.getTimeline( [{tools := true}] )
+prem.getTimeline( [{tools := true, override := false}] )
 ```
 #### *tools*
 Type: *Boolean*
 > Whether you wish to have a notification appear informing the user that the timeline values have been determined. Defaults to `true`.
+
+#### *override*
+Type: *Boolean*
+> Determines whether the script will update `Core Functionality.ahk` values, or if it will simply pull from them if they exist already. Defaults to `false`
 
 #### Return Value
 Type: *Boolean*
@@ -1464,6 +1468,29 @@ prem.cursorWithinPanel()
 #### Return Value
 Type: *String | null*
 ***
+
+## <u>`prem.isOperating()`</u>
+Uses UIA to open the `Open Progress Dashboard` button and determine if any operations are currently running.
+```c#
+prem.isOperating()
+```
+#### Return Value
+Type: *null | boolean*
+***
+
+## <u>`prem.isVerAtleast()`</u>
+Determines whether the current version of premiere is greater than, or equal to, a desired value.
+```c#
+prem.isVerAtleast( [version] )
+```
+#### *version*
+Type: *String*
+> The version you wish to check against.
+
+#### Return Value
+Type: *null | boolean*
+***
+
 # Premiere - Excalibur
 A collection of functions used in combination with the `Excalibur` extension for `Premiere Pro`
 
