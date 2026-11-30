@@ -257,7 +257,7 @@ This function retrieves the local version (or the string after a specified tag) 
 
 **note: This script will trim whitespace, tabs, newlines & carriage returns*
 ```c#
-getLocalVer( [{varRead?, script := "My Scripts.ahk", searchTag := "@version", endField := "*", returnObj := false}] )
+getLocalVer( [{varRead?, script?, searchTag := "@version", endField := "*", returnObj := false}] )
 ```
 
 #### *varRead*
@@ -266,7 +266,7 @@ Type: *String*
 
 #### *script*
 Type: *String*
-> This parameter is the name of the script you wish to read (*if in the root dir*, otherwise the remaining filepath to it)
+> This parameter is the filepath of the script you wish to read.
 
 #### *searchTag*
 Type: *String*
